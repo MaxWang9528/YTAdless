@@ -64,6 +64,24 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Hide Shorts", isOn: $settings.hideShorts)
+                    .disabled(store.contentRuleLists.shorts == nil)
+            } header: {
+                Text("Shorts")
+            } footer: {
+                Text("Hides the Shorts tab, Shorts shelves and Shorts in search results (rules/shorts.txt), and a Shorts link opens as a normal video. Browse pages reload when you change it.")
+            }
+
+            Section {
+                Toggle("Show recent searches", isOn: $settings.showsRecentSearches)
+                    .disabled(store.contentRuleLists.searchHistory == nil)
+            } header: {
+                Text("Search")
+            } footer: {
+                Text("Off hides your search history in the suggestions under the search box (rules/search-history.txt); other suggestions stay. It only hides them: YouTube still keeps your history (youtube.com › Your data in YouTube to pause or clear it).")
+            }
+
+            Section {
                 Toggle("Keep screen awake while playing", isOn: $settings.keepScreenAwake)
             } header: {
                 Text("Playback")
@@ -104,23 +122,21 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("Show Debug button", isOn: $settings.showsDebugButton)
-                Toggle("Show in full screen", isOn: $settings.showsDebugButtonInFullscreen)
-                    .disabled(!settings.showsDebugButton)
+                Text("Copy a YouTube link anywhere (Share › Copy Link), then tap Paste in YTadless's top bar, next to Search. Videos open in the player, other YouTube pages in browse. iOS asks \"Allow Paste?\" each time unless Settings › Apps › YTadless › Paste from Other Apps is set to Allow.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             } header: {
-                Text("Debug")
-            } footer: {
-                Text("When hidden (always, or in landscape full screen), shake the iPhone to open Debug and Settings.")
+                Text("Pasting links")
             }
 
-            Section("Pages") {
+            Section {
                 Button("Reload browse", systemImage: "arrow.clockwise") { store.reloadBrowseTabs() }
                 Button("Reload player", systemImage: "arrow.clockwise") { store.playerWebView.reload() }
                     .disabled(store.playerWebView.url == nil)
-                Button("Reset Debug button position", systemImage: "arrow.uturn.backward") {
-                    settings.debugButtonOffset = 0
-                }
-                .disabled(settings.debugButtonOffset == 0)
+            } header: {
+                Text("Pages")
+            } footer: {
+                Text("Open Debug with 🐞 in the top bar or the ladybug in the player's header.")
             }
 
             Section {
@@ -132,6 +148,14 @@ struct SettingsView: View {
         }
         .onChange(of: settings.blockAdRequests) { rulesChanged() }
         .onChange(of: settings.hideAdElements) { rulesChanged() }
+        .onChange(of: settings.hideShorts) {
+            store.applyContentRules(settings)
+            store.reloadBrowseTabs()
+        }
+        .onChange(of: settings.showsRecentSearches) {
+            store.applyContentRules(settings)
+            store.reloadBrowseTabs()
+        }
     }
 
     private func rulesChanged() {

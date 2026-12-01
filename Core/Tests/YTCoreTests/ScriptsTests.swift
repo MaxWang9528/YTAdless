@@ -28,6 +28,7 @@ struct ScriptManifestTests {
             .init(file: "player-ads.js", roles: both, injection: .start, mainFrameOnly: false, owner: "A"),
             .init(file: "feed-ads.js", roles: both, injection: .start, mainFrameOnly: false, owner: "A"),
             .init(file: "router.js", roles: both, injection: .start, mainFrameOnly: true, owner: "B"),
+            .init(file: "topbar.js", roles: [.browse], injection: .start, mainFrameOnly: true, owner: "B"),
             .init(file: "player-bridge.js", roles: [.player], injection: .start, mainFrameOnly: true, owner: "D"),
             .init(file: "background.js", roles: [.player], injection: .start, mainFrameOnly: true, owner: "D"),
             .init(file: "media-session.js", roles: [.player], injection: .start, mainFrameOnly: true, owner: "D"),
@@ -53,8 +54,8 @@ struct ScriptManifestTests {
     func entriesForRole() throws {
         let manifest = try Self.shipped()
         #expect(manifest.entries(for: .browse).map(\.file)
-                == ["bridge.js", "debug.js", "hooks.js", "player-ads.js", "feed-ads.js", "router.js"])
-        #expect(manifest.entries(for: .player).map(\.file) == manifest.scripts.map(\.file))
+                == ["bridge.js", "debug.js", "hooks.js", "player-ads.js", "feed-ads.js", "router.js", "topbar.js"])
+        #expect(manifest.entries(for: .player).map(\.file) == manifest.scripts.map(\.file).filter { $0 != "topbar.js" })
     }
 
     @Test("problems() catches structural mistakes")

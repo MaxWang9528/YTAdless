@@ -6,11 +6,11 @@
 //   player              → PlayerLayoutView's PresentationTuning (PlayerPreferences.tuning, YTCore)
 //   videoSwipeToMinimize→ PlayerLayoutView gates VideoSwipeDown.isActive
 //   blockAdRequests /
-//   hideAdElements      → WebViewStore.applyContentRules (adds/removes the compiled rule lists)
+//   hideAdElements /
+//   hideShorts /
+//   showsRecentSearches → WebViewStore.applyContentRules (adds/removes the compiled rule lists);
+//                         hideShorts also makes WebViewStore.open play a Short as a normal video
 //   keepScreenAwake     → DebugEntryView sets UIApplication.isIdleTimerDisabled while playing
-//   debugButtonOffset   → DebugEntryView's vertical position
-//   showsDebugButton    → DebugEntryView draws the button (when off, shaking the iPhone opens Debug)
-//   showsDebugButtonInFullscreen → DebugEntryView also draws it in the landscape full-screen player
 //   sponsorBlockEnabled /
 //   sponsorBlockCategories → SponsorBlockService (Module D) observes them and re-sends segments
 //   aiSponsorDetection  → SponsorDetectionService (Module D): on-device guesses when SponsorBlock has none
@@ -48,15 +48,13 @@ final class AppSettings {
     var videoSwipeToMinimize: Bool { didSet { save(videoSwipeToMinimize, .videoSwipeToMinimize) } }
     var blockAdRequests: Bool { didSet { save(blockAdRequests, .blockAdRequests) } }
     var hideAdElements: Bool { didSet { save(hideAdElements, .hideAdElements) } }
+    /// Off by default: hides the Shorts tab, shelves and results (rules/shorts.txt), and Shorts
+    /// links open in the normal player.
+    var hideShorts: Bool { didSet { save(hideShorts, .hideShorts) } }
+    /// On by default. Off hides your recent searches in the search box's suggestions
+    /// (rules/search-history.txt); ordinary suggestions stay.
+    var showsRecentSearches: Bool { didSet { save(showsRecentSearches, .showsRecentSearches) } }
     var keepScreenAwake: Bool { didSet { save(keepScreenAwake, .keepScreenAwake) } }
-    /// Vertical offset of the Debug button from its starting point (points).
-    var debugButtonOffset: Double { didSet { save(debugButtonOffset, .debugButtonOffset) } }
-    /// On by default. Off hides the Debug button; shaking the iPhone still opens the panel.
-    var showsDebugButton: Bool { didSet { save(showsDebugButton, .showsDebugButton) } }
-    /// Off by default: the Debug button is hidden in the landscape full-screen player (shake still works).
-    var showsDebugButtonInFullscreen: Bool {
-        didSet { save(showsDebugButtonInFullscreen, .showsDebugButtonInFullscreen) }
-    }
     /// On by default: a 4-char SHA-256 prefix of each video ID goes to sponsor.ajay.app.
     var sponsorBlockEnabled: Bool { didSet { save(sponsorBlockEnabled, .sponsorBlockEnabled) } }
     /// Enabled SponsorBlock categories, persisted as their API names.
@@ -78,10 +76,10 @@ final class AppSettings {
 
     private enum Key: String {
         case appearance, miniWidthFraction, miniCornerRadius, miniMargin, showsMiniProgress, dragDistance
-        case videoSwipeToMinimize, blockAdRequests, hideAdElements, keepScreenAwake, debugButtonOffset
+        case videoSwipeToMinimize, blockAdRequests, hideAdElements, keepScreenAwake
         case sponsorBlockEnabled, sponsorBlockCategories, aiSponsorDetection
-        case sponsorBlockAutoSkip, aiSponsorAutoSkip, showsDebugButton, hideMarkersInFullscreen
-        case showsDebugButtonInFullscreen
+        case sponsorBlockAutoSkip, aiSponsorAutoSkip, hideMarkersInFullscreen
+        case hideShorts, showsRecentSearches
         var name: String { "ytadless.settings." + rawValue }
     }
 
@@ -97,17 +95,16 @@ final class AppSettings {
         videoSwipeToMinimize = Self.bool(defaults, .videoSwipeToMinimize) ?? true
         blockAdRequests = Self.bool(defaults, .blockAdRequests) ?? true
         hideAdElements = Self.bool(defaults, .hideAdElements) ?? true
+        hideShorts = Self.bool(defaults, .hideShorts) ?? false
         keepScreenAwake = Self.bool(defaults, .keepScreenAwake) ?? false
-        debugButtonOffset = Self.double(defaults, .debugButtonOffset) ?? 0
         sponsorBlockEnabled = Self.bool(defaults, .sponsorBlockEnabled) ?? true
         sponsorBlockCategories = defaults.stringArray(forKey: Key.sponsorBlockCategories.name)
             .map(SponsorBlock.Category.set(fromRawValues:)) ?? SponsorBlock.Category.defaults
         aiSponsorDetection = Self.bool(defaults, .aiSponsorDetection) ?? true
         sponsorBlockAutoSkip = Self.bool(defaults, .sponsorBlockAutoSkip) ?? false
         aiSponsorAutoSkip = Self.bool(defaults, .aiSponsorAutoSkip) ?? false
-        showsDebugButton = Self.bool(defaults, .showsDebugButton) ?? true
-        showsDebugButtonInFullscreen = Self.bool(defaults, .showsDebugButtonInFullscreen) ?? false
         hideMarkersInFullscreen = Self.bool(defaults, .hideMarkersInFullscreen) ?? false
+        showsRecentSearches = Self.bool(defaults, .showsRecentSearches) ?? true
         // A window that appears later (a new scene) gets the current appearance too.
         windowObserver = NotificationCenter.default.addObserver(
             forName: UIWindow.didBecomeVisibleNotification, object: nil, queue: .main
@@ -135,16 +132,15 @@ final class AppSettings {
         videoSwipeToMinimize = true
         blockAdRequests = true
         hideAdElements = true
+        hideShorts = false
         keepScreenAwake = false
-        debugButtonOffset = 0
         sponsorBlockEnabled = true
         sponsorBlockCategories = SponsorBlock.Category.defaults
         aiSponsorDetection = true
         sponsorBlockAutoSkip = false
         aiSponsorAutoSkip = false
-        showsDebugButton = true
-        showsDebugButtonInFullscreen = false
         hideMarkersInFullscreen = false
+        showsRecentSearches = true
     }
 
     /// Sets the style on every window of every scene. Called at launch and on change.

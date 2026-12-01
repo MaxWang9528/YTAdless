@@ -22,6 +22,7 @@ enum BridgeDecoder {
     private struct Presentation: Decodable { let mode: MediaPresentation }
     private struct SelectTab: Decodable { let tab: BrowseTab }
     private struct FullscreenRequest: Decodable { let enter: Bool }
+    private struct TopbarActionBody: Decodable { let action: TopbarAction }
 
     static func decode(_ body: Any) throws -> (message: BridgeMessage, isMainFrame: Bool) {
         guard body is [String: Any] || body is NSDictionary,
@@ -82,6 +83,8 @@ enum BridgeDecoder {
             message = .selectTab(try payload(SelectTab.self).tab)
         case "fullscreenRequest":
             message = .fullscreenRequest(enter: try payload(FullscreenRequest.self).enter)
+        case "topbarAction":
+            message = .topbarAction(try payload(TopbarActionBody.self).action)
         default:
             message = .unknown(type: type)
         }

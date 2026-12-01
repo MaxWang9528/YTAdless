@@ -2,7 +2,7 @@
 //
 // Styled after the YouTube app (user decision, 2026-11-24):
 // - Expanded: a slim strip above the watch view with the collapse chevron, a grabber, the sleep
-//   timer (moon; its countdown next to it when armed) and PiP.
+//   timer (moon; its countdown next to it when armed), PiP, and a ladybug that opens Debug.
 //   Drag it, or the video itself (VideoSwipeDown), down — or tap the chevron — to minimize.
 //   YouTube's own controls do the rest.
 // - Mini player: a small floating video in the bottom-right corner, above the site's bottom nav.
@@ -38,6 +38,11 @@ struct ExpandedHeader: View {
             HStack(spacing: 0) {
                 ChromeButton(systemName: "chevron.down", label: "Minimize player") { actions.onGesture(.collapseButton) }
                 Spacer(minLength: 0)
+                // Debug (user decision 2026-11-27): the floating ladybug is gone; while a video
+                // is open, Debug sits here with the sleep timer and PiP (DebugEntryView opens it).
+                ChromeButton(systemName: "ladybug", label: "Debug and Settings") {
+                    NotificationCenter.default.post(name: .ytadlessOpenDebug, object: nil)
+                }
                 SleepTimerMenu(controller: actions.sleepTimer)
                 ChromeButton(systemName: actions.isInPiP ? "pip.exit" : "pip.enter",
                              label: "Picture in Picture", action: actions.onPiP)

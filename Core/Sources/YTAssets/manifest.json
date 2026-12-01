@@ -7,6 +7,7 @@
     { "file": "player-ads.js",    "roles": ["browse", "player"], "injection": "start", "mainFrameOnly": false, "owner": "A" },
     { "file": "feed-ads.js",      "roles": ["browse", "player"], "injection": "start", "mainFrameOnly": false, "owner": "A" },
     { "file": "router.js",        "roles": ["browse", "player"], "injection": "start", "mainFrameOnly": true,  "owner": "B" },
+    { "file": "topbar.js",        "roles": ["browse"],           "injection": "start", "mainFrameOnly": true,  "owner": "B" },
     { "file": "player-bridge.js", "roles": ["player"],           "injection": "start", "mainFrameOnly": true,  "owner": "D" },
     { "file": "background.js",    "roles": ["player"],           "injection": "start", "mainFrameOnly": true,  "owner": "D" },
     { "file": "media-session.js", "roles": ["player"],           "injection": "start", "mainFrameOnly": true,  "owner": "D" },

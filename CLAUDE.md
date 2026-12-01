@@ -125,6 +125,9 @@ captures (`tools/capture.mjs`). Signed-in captures from the device contain accou
    | video ads are back | `player-ads.js` RULES |
    | promoted tiles or shelves are back | `rules/cosmetic.txt`, or `AD_RENDERER_KEYS` in `feed-ads.js` |
    | ad or tracker requests get through | `rules/network.txt` |
+   | Shorts show up with Settings › Hide Shorts on | `rules/shorts.txt` |
+   | recent searches show with Settings › Show recent searches off | `rules/search-history.txt` |
+   | Paste/🐞 missing from the top bar | `topbar.js` CONFIG |
    | background play stops | `background.js` |
    | a tap opens in browse instead of the player | `router.js` or `YTCore/Routing` |
 5. Check upstream for the same breakage. Look for `m.youtube.com` lines in uBO's
