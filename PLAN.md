@@ -148,11 +148,12 @@ checks the structure: bridge.js first, unique plain `.js` names, non-empty roles
 | 4 | player-ads.js | both | start | all | A |
 | 5 | feed-ads.js | both | start | all | A |
 | 6 | router.js | both | start | main | B |
-| 7 | player-bridge.js | player | start | main | P0→D |
-| 8 | background.js | player | start | main | D |
-| 9 | media-session.js | player | start | main | D |
-| 10 | sponsorblock.js | player | start | main | D |
-| 11 | layout.js | player | end | main | C |
+| 7 | topbar.js | browse | start | main | B (added 2026-11-27: Paste and Debug in mweb's top bar) |
+| 8 | player-bridge.js | player | start | main | P0→D |
+| 9 | background.js | player | start | main | D |
+| 10 | media-session.js | player | start | main | D |
+| 11 | sponsorblock.js | player | start | main | D |
+| 12 | layout.js | player | end | main | C |
 
 ```json
 { "version": 1,
@@ -215,6 +216,7 @@ the Node tests compare against.
 | `presentation` | `mode: 'inline'\|'pip'\|'fullscreen'` | player-bridge.js | `PlaybackState`; D (PiP restore → expand) |
 | `selectTab` | `tab: 'home'\|'subscriptions'\|'you'` | router.js (browse) | B: `WebViewStore.showTab` (§6.2 "Browse tabs"; added 2026-11-25, user-approved) |
 | `fullscreenRequest` | `enter: boolean` | player-bridge.js (instead of WebKit video full screen) | C: `AppFullscreenController` rotates to the expanded landscape layout; enter while landscape = exit (added 2026-11-25, **pending user approval**) |
+| `topbarAction` | `action: 'paste'\|'debug'` | topbar.js (browse) | B: `WebViewStore` (paste → `PasteLink.openFromClipboard`; debug → opens the Debug panel) (§6.2 "Top bar buttons"; added 2026-11-27, user-approved) |
 
 **Decoding** (`BridgeMessage.decode`). `isValidJSONObject` runs first, because on Darwin
 `JSONSerialization.data` raises an Objective-C exception (a crash) on NaN. The decoder then uses

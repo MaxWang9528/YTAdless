@@ -146,6 +146,14 @@ final class WebViewStore: PlayerControlling {
     // MARK: PlayerControlling
 
     func open(_ request: VideoRequest) {
+        // Settings › Hide Shorts: a Short opens in the normal player, never the vertical Shorts one.
+        if request.kind == .short, AppSettings.shared.hideShorts,
+           let url = URL(string: "https://m.youtube.com/watch?v=\(request.id)"),
+           case .video(let watch) = Router.classify(url) {
+            debugLog.native(.info, "WebViewStore", "open short \(request.id) as a normal video (Hide Shorts)")
+            open(watch)
+            return
+        }
         if let lastOpen, lastOpen.request == request, Date().timeIntervalSince(lastOpen.date) < Self.duplicateOpenWindow {
             return
         }
@@ -267,6 +275,12 @@ final class WebViewStore: PlayerControlling {
             showTab(tab, reason: "tap")
         case .fullscreenRequest(let enter) where event.role == .player:
             AppFullscreenController.handle(enter: enter, session: session, log: debugLog)
+        case .topbarAction(let action) where event.role == .browse:
+            debugLog.native(.debug, "WebViewStore", "top bar: \(action.rawValue)")
+            switch action {
+            case .paste: PasteLink.shared.openFromClipboard(store: self)
+            case .debug: NotificationCenter.default.post(name: .ytadlessOpenDebug, object: nil)
+            }
         default:
             break
         }
@@ -314,13 +328,15 @@ final class WebViewStore: PlayerControlling {
         let enabled = [
             settings.blockAdRequests ? contentRuleLists.network : nil,
             settings.hideAdElements ? contentRuleLists.cosmetic : nil,
+            settings.hideShorts ? contentRuleLists.shorts : nil,
+            settings.showsRecentSearches ? nil : contentRuleLists.searchHistory,
         ].compactMap { $0 }
         for view in allWebViews {
             let controller = view.configuration.userContentController
             controller.removeAllContentRuleLists()
             for list in enabled { controller.add(list) }
         }
-        debugLog.native(.info, "ContentRules", "applied: block requests \(settings.blockAdRequests ? "on" : "off"), hide elements \(settings.hideAdElements ? "on" : "off") (\(enabled.count) list(s))")
+        debugLog.native(.info, "ContentRules", "applied: block requests \(settings.blockAdRequests ? "on" : "off"), hide elements \(settings.hideAdElements ? "on" : "off"), hide Shorts \(settings.hideShorts ? "on" : "off"), recent searches \(settings.showsRecentSearches ? "shown" : "hidden") (\(enabled.count) list(s))")
     }
 
     // MARK: Content-rule gate

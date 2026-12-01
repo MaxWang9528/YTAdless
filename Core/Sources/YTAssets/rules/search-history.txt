@@ -1,0 +1,16 @@
+! rules/search-history.txt — hides recent searches. Owner: Module B (PLAN.md §6.2; Settings › Show recent searches).
+!
+! Same syntax as cosmetic.txt (`domain##selector`, compiled to css-display-none, D9). The app
+! compiles it as its own content-rule list, added only while Debug › Settings › Show recent
+! searches is off (ContentRuleLoader, WebViewStore.applyContentRules).
+!
+! From the ytmweb c3_base CSS (fetched 2026-11-27): each search suggestion is
+! `.ytSuggestionComponentSuggestion`; one from your search history also has
+! `.ytSuggestionComponentPersonalizedSuggestion` and a Remove link
+! (`.ytSuggestionComponentRemoveLink`, `…RemoveLinkClearButton`). Ordinary suggestions stay.
+m.youtube.com##.ytSuggestionComponentPersonalizedSuggestion
+m.youtube.com##.ytSuggestionComponentSuggestion:has(.ytSuggestionComponentRemoveLink)
+m.youtube.com##.ytSuggestionComponentSuggestion:has(.ytSuggestionComponentRemoveLinkClearButton)
+! The "removed from history" placeholder that replaces a removed entry.
+m.youtube.com##.ytSuggestionComponentRemovedText
+m.youtube.com##.ytSuggestionComponentLargerRemovedText

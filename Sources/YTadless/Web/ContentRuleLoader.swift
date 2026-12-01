@@ -1,8 +1,9 @@
 // ContentRuleLoader — owner: Module B (PLAN.md §6.1 layer 1, D10).
 //
-// Turns rules/network.txt and rules/cosmetic.txt (Module A's compiler, `ContentRules.compile`) into
-// two WKContentRuleLists, one per file, at launch, before either webview loads a page. Two lists so
-// Debug › Settings can switch "Block ad requests" and "Hide ad elements" independently
+// Turns rules/network.txt, rules/cosmetic.txt, rules/shorts.txt and rules/search-history.txt
+// (Module A's compiler, `ContentRules.compile`) into one WKContentRuleList per file, at launch,
+// before either webview loads a page. Separate lists so Debug › Settings can switch "Block ad
+// requests", "Hide ad elements", "Hide Shorts" and "Show recent searches" independently
 // (WebViewStore.applyContentRules). Neither file has exceptions (`@@`), so splitting changes nothing
 // WebKit matches. For each kind:
 //   1. compile its rule file to JSON; the identifier is "ytadless-" + FNV-1a of that JSON
@@ -23,7 +24,15 @@ final class ContentRuleLoader {
     private static let source = "ContentRules"
 
     enum Kind: String, CaseIterable {
-        case network, cosmetic
+        case network, cosmetic, shorts, searchHistory
+        var file: String {
+            switch self {
+            case .network: "rules/network.txt"
+            case .cosmetic: "rules/cosmetic.txt"
+            case .shorts: "rules/shorts.txt"
+            case .searchHistory: "rules/search-history.txt"
+            }
+        }
         var lastGoodKey: String { "ytadless.contentRules.lastGoodIdentifier.\(rawValue)" }
     }
 
@@ -31,9 +40,25 @@ final class ContentRuleLoader {
     struct Lists {
         var network: WKContentRuleList?
         var cosmetic: WKContentRuleList?
+        var shorts: WKContentRuleList?
+        var searchHistory: WKContentRuleList?
         subscript(kind: Kind) -> WKContentRuleList? {
-            get { kind == .network ? network : cosmetic }
-            set { if kind == .network { network = newValue } else { cosmetic = newValue } }
+            get {
+                switch kind {
+                case .network: network
+                case .cosmetic: cosmetic
+                case .shorts: shorts
+                case .searchHistory: searchHistory
+                }
+            }
+            set {
+                switch kind {
+                case .network: network = newValue
+                case .cosmetic: cosmetic = newValue
+                case .shorts: shorts = newValue
+                case .searchHistory: searchHistory = newValue
+                }
+            }
         }
     }
 
@@ -48,10 +73,9 @@ final class ContentRuleLoader {
 
     func load() async -> Lists {
         var lists = Lists()
-        let network: String, cosmetic: String
+        var texts: [Kind: String] = [:]
         do {
-            network = try YTAssets.text("rules/network.txt")
-            cosmetic = try YTAssets.text("rules/cosmetic.txt")
+            for kind in Kind.allCases { texts[kind] = try YTAssets.text(kind.file) }
         } catch {
             log.native(.error, Self.source, "rule files unreadable: \(error)")
             for kind in Kind.allCases {
@@ -67,15 +91,17 @@ final class ContentRuleLoader {
         }
         var compiledFresh = false
         for kind in Kind.allCases {
+            let text = texts[kind] ?? ""
+            // network.txt is ABP network syntax; the others are `domain##selector` files.
             let compiled = kind == .network
-                ? ContentRules.compile(network: network, cosmetic: "")
-                : ContentRules.compile(network: "", cosmetic: cosmetic)
+                ? ContentRules.compile(network: text, cosmetic: "")
+                : ContentRules.compile(network: "", cosmetic: text)
             let (list, fresh) = await load(kind, compiled: compiled, store: store)
             lists[kind] = list
             compiledFresh = compiledFresh || fresh
         }
         if compiledFresh {
-            let keep = Set([lists.network, lists.cosmetic].compactMap { $0?.identifier })
+            let keep = Set(Kind.allCases.compactMap { lists[$0]?.identifier })
             await removeStale(keeping: keep, in: store)
         }
         publishStatus()

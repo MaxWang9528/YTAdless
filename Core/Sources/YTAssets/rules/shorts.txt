@@ -1,0 +1,36 @@
+! rules/shorts.txt — Shorts hiding rules. Owner: Module B (PLAN.md §6.2; Settings › Hide Shorts).
+!
+! Same syntax as cosmetic.txt (`domain##selector`, compiled to css-display-none, D9). The app
+! compiles it as its own content-rule list, added only while Debug › Settings › Hide Shorts is on
+! (ContentRuleLoader, WebViewStore.applyContentRules). With the setting on, a Shorts link also
+! opens as a normal video (WebViewStore.open), so nothing reaches the vertical Shorts player.
+!
+! m.youtube.com renders in the client, so anonymous captures have no DOM. Tag names follow the
+! data keys in the fixtures (mweb maps `fooViewModel` → `foo-view-model`, `fooRenderer` →
+! `ytm-foo-renderer`); check them against a Debug › Capture from the device.
+
+! ── Shorts shelves and tiles. Data keys: gridShelfViewModel holding shortsLockupViewModel items
+! (js/fixtures/feed/2026-11-24-search-iphone_17_case.json); reelShelfRenderer (older feeds). ──
+m.youtube.com##ytm-reel-shelf-renderer
+m.youtube.com##ytm-shorts-lockup-view-model
+m.youtube.com##ytm-shorts-lockup-view-model-v2
+m.youtube.com##ytm-reel-item-renderer
+m.youtube.com##grid-shelf-view-model:has(ytm-shorts-lockup-view-model)
+m.youtube.com##grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2)
+m.youtube.com##ytm-rich-section-renderer:has(ytm-reel-shelf-renderer)
+m.youtube.com##ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model)
+m.youtube.com##ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2)
+
+! ── Single Shorts results in search and in lists (a /shorts/ link). ──
+m.youtube.com##ytm-video-with-context-renderer:has(a[href^="/shorts/"])
+m.youtube.com##ytm-compact-video-renderer:has(a[href^="/shorts/"])
+m.youtube.com##ytm-rich-item-renderer:has(a[href^="/shorts/"])
+
+! ── The Shorts tab in the bottom nav. Items are
+! `ytm-pivot-bar-item-renderer > div.pivot-bar-item-tab.<targetId>`: `pivot-shorts` from the
+! server (router.js TABS), `shorts` in mweb's built-in fallback bar (ytmweb JS, 2026-11-27).
+! The :has() rules hide the whole slot; the others hide the button if :has() isn't honoured. ──
+m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-bar-item-tab.pivot-shorts)
+m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-bar-item-tab.shorts)
+m.youtube.com##.pivot-bar-item-tab.pivot-shorts
+m.youtube.com##.pivot-bar-item-tab.shorts

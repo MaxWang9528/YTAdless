@@ -1,0 +1,7 @@
+{
+  "type": "topbarAction",
+  "description": "topbar.js (browse): a tap on one of the app's buttons in mweb's top bar. paste = open the YouTube link on the clipboard; debug = open the Debug panel.",
+  "optional": [],
+  "enums": { "action": ["paste", "debug"] },
+  "body": { "v": 1, "type": "topbarAction", "frame": "main", "action": "paste" }
+}

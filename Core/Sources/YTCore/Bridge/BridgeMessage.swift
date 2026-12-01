@@ -15,6 +15,14 @@ public enum LogLevel: String, Codable, CaseIterable, Sendable {
     case debug, info, warn, error
 }
 
+/// A button topbar.js adds to mweb's top bar (`topbarAction`).
+public enum TopbarAction: String, Codable, CaseIterable, Sendable {
+    /// Open the YouTube link on the clipboard.
+    case paste
+    /// Open the Debug panel (log, Capture, Settings).
+    case debug
+}
+
 public enum BridgeMessage: Equatable, Sendable {
     case ready(role: WebRole, url: String)
     case log(level: LogLevel, source: String, message: String)
@@ -30,6 +38,9 @@ public enum BridgeMessage: Equatable, Sendable {
     /// player-bridge.js: the page asked for full screen (`enter`) or to leave it; native uses its
     /// own landscape layout instead of WebKit's video full screen (PLAN.md §5.3, AppFullscreen).
     case fullscreenRequest(enter: Bool)
+    /// topbar.js (browse): a tap on one of the app's buttons in mweb's top bar (PLAN.md §6.2
+    /// "Top bar buttons"; added 2026-11-27, user-approved).
+    case topbarAction(TopbarAction)
     /// A well-formed message whose `type` this build doesn't know. Native code logs and ignores it.
     case unknown(type: String)
 
@@ -47,6 +58,7 @@ public enum BridgeMessage: Equatable, Sendable {
         case .presentation: "presentation"
         case .selectTab: "selectTab"
         case .fullscreenRequest: "fullscreenRequest"
+        case .topbarAction: "topbarAction"
         case .unknown(let type): type
         }
     }

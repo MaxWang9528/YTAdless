@@ -1,3 +1,19 @@
+Powershell:
+Stop-Service "Apple Mobile Device Service"
+usbipd.exe bind --busid 2-2
+
+
+WSL:
+usbipd.exe attach --wsl --busid 2-1
+idevice_id -l
+idevicepair pair
+idevicedevmodectl reveal
+
+
+
+
+
+
 iPhone: switching between WSL (xtool) and Windows (Apple Devices)
 =================================================================
 

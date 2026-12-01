@@ -39,7 +39,7 @@ with no Mac or Xcode.
 
 
 ### Settings
-Open the **Debug panel** (the small ladybug button on the left edge, or shake the iPhone) →
+Open the **Debug panel** (🐞 in the top bar, or the ladybug in the player's header) →
 **Settings**:
 
 

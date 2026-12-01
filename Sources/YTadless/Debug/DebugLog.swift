@@ -87,7 +87,7 @@ final class DebugLog {
             line(.info, "player-bridge.js", "presentation \(mode.rawValue)")
         case .unknown(let type):
             line(.warn, "bridge", "unknown message type \(type)")
-        case .route, .playback, .selectTab, .fullscreenRequest:
+        case .route, .playback, .selectTab, .fullscreenRequest, .topbarAction:
             break  // routes, tab switches and full screen are logged where handled; playback is ~1 Hz noise
         }
     }

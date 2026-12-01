@@ -50,7 +50,7 @@ test('harness › environment › iPhone Safari user agent; visible document; to
 test('harness › injectionPlan › prelude first, role filter, `only`, sub-frame filter', () => {
   const manifest = readManifest();
   const player = injectionPlan({ role: 'player' });
-  assert.deepEqual(player.map((s) => s.name), ['prelude.js', ...manifest.scripts.map((s) => s.file)]);
+  assert.deepEqual(player.map((s) => s.name), ['prelude.js', ...manifest.scripts.filter((s) => s.roles.includes('player')).map((s) => s.file)]);
   assert.ok(player.every((s) => s.source.endsWith(`\n//# sourceURL=ytadless/${s.name}\n`)));
   const browse = injectionPlan({ role: 'browse' });
   assert.deepEqual(browse.map((s) => s.name), ['prelude.js', ...manifest.scripts.filter((s) => s.roles.includes('browse')).map((s) => s.file)]);
