@@ -9,6 +9,9 @@
 // - Coming back to the foreground re-reads `state`, so the UI matches the real playback.
 // - SponsorBlockService (created in start()) sends `sponsorSegments` after each videoMeta;
 //   SponsorDetectionService sends on-device `suggestedSegments` when SponsorBlock has none.
+// - QueueController (owned here) opens the next queued video when one ends;
+//   WatchHistoryRecorder records each video played (Debug › History);
+//   DownloadController saves videos to Files › YTadless › downloads (Debug › Downloads).
 // - Now Playing is media-session.js's job (D11): nothing here touches MPNowPlayingInfoCenter.
 //
 // Commands go out one at a time, in order, and never throw: the player may be on about:blank
@@ -26,6 +29,12 @@ final class MediaCoordinator {
     private let hub: BridgeEventHub
     /// The sleep timer (the expanded header's moon button); AppServices is frozen, so it lives here.
     let sleepTimer: SleepTimerController
+    /// The play queue (the expanded header's queue button; long-press menus add to it).
+    let queue: QueueController
+    /// The videos played in this app, newest first (Debug › History).
+    let watchHistory: WatchHistoryRecorder
+    /// Downloaded videos (long-press menu, the expanded header's download button, Debug › Downloads).
+    let downloads: DownloadController
     /// What was last sent for skipping (Debug › Segments).
     let segments = SegmentBoard()
 
@@ -45,6 +54,9 @@ final class MediaCoordinator {
         self.player = player
         self.hub = hub
         sleepTimer = SleepTimerController(session: session, hub: hub)
+        queue = QueueController(session: session, player: player, hub: hub, sleepTimer: sleepTimer)
+        watchHistory = WatchHistoryRecorder(session: session, hub: hub)
+        downloads = DownloadController(session: session, player: player)
     }
 
     /// Called once by AppServices after everything is wired.
@@ -59,6 +71,8 @@ final class MediaCoordinator {
         }
         sleepTimer.send = { [weak self] command in self?.enqueue(command, keepAliveInBackground: true) }
         sleepTimer.start()
+        queue.start()  // after the sleep timer, so on `ended` the timer has already decided
+        watchHistory.start()
 
         // SponsorBlock (off by default): fetches segments natively, sponsorblock.js skips them.
         let debugLog = (player as? WebViewStore)?.debugLog
@@ -219,9 +233,9 @@ final class MediaCoordinator {
     }
 }
 
-/// A UIKit background task that ends exactly once, from `end()` or on expiry.
+/// A UIKit background task that ends exactly once, from `end()` or on expiry. QueueController uses it too.
 @MainActor
-private final class BackgroundTask {
+final class BackgroundTask {
     private var identifier: UIBackgroundTaskIdentifier = .invalid
 
     init(name: String) {

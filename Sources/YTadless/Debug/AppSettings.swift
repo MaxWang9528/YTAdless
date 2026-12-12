@@ -16,6 +16,8 @@
 //   aiSponsorDetection  → SponsorDetectionService (Module D): on-device guesses when SponsorBlock has none
 //   sponsorBlockAutoSkip / aiSponsorAutoSkip → the services send them as `autoSkip` (Skip button when off)
 //   hideMarkersInFullscreen → both services send it as `hideMarkersInFullscreen` (sponsorblock.js)
+//   signedInDownloads   → DownloadController: age-gated (or bot-checked) downloads retry as the
+//                         signed-in YouTube account (on by default, user decision 2026-12-12)
 // Defaults mostly reproduce the app's behaviour before settings existed; SponsorBlock and
 // on-device detection default to on (user decision 2026-11-26).
 
@@ -70,6 +72,9 @@ final class AppSettings {
     var aiSponsorAutoSkip: Bool { didSet { save(aiSponsorAutoSkip, .aiSponsorAutoSkip) } }
     /// Off by default: on hides SponsorBlock and on-device marks on the seek bar in the app's full screen.
     var hideMarkersInFullscreen: Bool { didSet { save(hideMarkersInFullscreen, .hideMarkersInFullscreen) } }
+    /// On by default: a download YouTube age-gates (or keeps bot-checking) is retried with the
+    /// account signed in to the app's YouTube (its cookies, sent only to www.youtube.com).
+    var signedInDownloads: Bool { didSet { save(signedInDownloads, .signedInDownloads) } }
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var windowObserver: NSObjectProtocol?
@@ -79,7 +84,7 @@ final class AppSettings {
         case videoSwipeToMinimize, blockAdRequests, hideAdElements, keepScreenAwake
         case sponsorBlockEnabled, sponsorBlockCategories, aiSponsorDetection
         case sponsorBlockAutoSkip, aiSponsorAutoSkip, hideMarkersInFullscreen
-        case hideShorts, showsRecentSearches
+        case hideShorts, showsRecentSearches, signedInDownloads
         var name: String { "ytadless.settings." + rawValue }
     }
 
@@ -105,6 +110,7 @@ final class AppSettings {
         aiSponsorAutoSkip = Self.bool(defaults, .aiSponsorAutoSkip) ?? false
         hideMarkersInFullscreen = Self.bool(defaults, .hideMarkersInFullscreen) ?? false
         showsRecentSearches = Self.bool(defaults, .showsRecentSearches) ?? true
+        signedInDownloads = Self.bool(defaults, .signedInDownloads) ?? true
         // A window that appears later (a new scene) gets the current appearance too.
         windowObserver = NotificationCenter.default.addObserver(
             forName: UIWindow.didBecomeVisibleNotification, object: nil, queue: .main
@@ -141,6 +147,7 @@ final class AppSettings {
         aiSponsorAutoSkip = false
         hideMarkersInFullscreen = false
         showsRecentSearches = true
+        signedInDownloads = true
     }
 
     /// Sets the style on every window of every scene. Called at launch and on change.

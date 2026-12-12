@@ -41,7 +41,8 @@ final class PasteLink {
         _ = store.perform(decision)
     }
 
-    private func show(_ text: String) {
+    /// Shows `text` briefly under the top bar (QueueController uses it too).
+    func show(_ text: String) {
         hideTask?.cancel()
         message = text
         hideTask = Task { [weak self] in

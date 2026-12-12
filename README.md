@@ -2,14 +2,9 @@
 
 Replicates the YouTube mobile app UI (kinda), but ad-free.
 
-YTadless is a personal iPhone app. It wraps **m.youtube.com** (YouTube's mobile website) in a native
-SwiftUI shell, strips the ads out, and adds what the website lacks in Safari: a separate
-player you can keep watching while you browse, background audio, picture-in-picture,
-lock-screen controls, a sleep timer and sponsor skipping. YouTube's own website and player do the
-actual playback. YTadless doesn't download or re-stream video.
+YTadless is a personal iPhone app. It wraps **m.youtube.com** in a native SwiftUI shell, strips the ads out, and adds what the website lacks in the browser: (Mini player, background audio, picture-in-picture, sleep timer, queue, sponsor skipping)
 
-It's built and installed entirely from Windows/WSL with [xtool](https://github.com/xtool-org/xtool),
-with no Mac or Xcode.
+Built with [xtool](https://github.com/xtool-org/xtool) on windows WSL
 
 ---
 
@@ -27,27 +22,31 @@ with no Mac or Xcode.
   bar, and a **Skip** button appears when one starts. You can switch on "Skip automatically",
   which skips them with an **Undo** button. Privacy: only the first 4 characters of a SHA-256
   hash of the video ID are sent, never the ID itself.
-- **On-device AI detection** (on by default) covers videos SponsorBlock has nothing for. The
+- **On-device AI detection** (on by default) covers videos SponsorBlock doesn't. The
   video's transcript is analysed **on the iPhone** with Apple Intelligence, and likely ad reads
-  are marked as "possible sponsors" (dashed marks, with a Skip prompt). The transcript never
-  leaves the phone. Requires an iPhone with Apple Intelligence.
+  are marked as "possible sponsors" (dashed marks, with a Skip prompt).
 
 ### Extra
 - **Picutre-in-picture:** Keep a video overlay on screen when other apps are in foreground
 - **Sleep timer**: automatically stop video playback after set time or when the video ends.
 - **Background play**: keep video playing when in background or when phone is locked.
+- **Queue**: Add videos to queue to automatically play them after current video ends.
+- **Paste Links**: Opening links will still automatically open the default YouTube app, so there is a paste button near the search bar
 
 
 ### Settings
-Open the **Debug panel** (🐞 in the top bar, or the ladybug in the player's header) →
+Open the **Debug panel** (ladybug in the top bar, or the ladybug in the player's header) →
 **Settings**:
 
 
 ### Built-in debugging
 There's no Web Inspector without a Mac, so the app is its own debugger. The Debug panel has:
 - **Log:** page console warnings/errors, script errors and app events, filterable by view and level.
-- **Segments:** what SponsorBlock and the AI found for the current video, with timestamps.
-- **Counters:** how often each ad-blocking rule fired.
+- **History**: Video watch history with timestamps
+- **Downloads:** saved videos (long-press a video → Download, or the download button above an
+  open video); also in Files › YTadless › downloads.
+- **Info:** when the app was built, status, what SponsorBlock and the AI found for the current
+  video, and how often each ad-blocking rule fired.
 - **Capture** (a button in the panel's toolbar): saves the page and the original (un-stripped) YouTube responses to the
   Files app, so a breakage can be reproduced and fixed off the phone.
 
@@ -55,7 +54,7 @@ There's no Web Inspector without a Mac, so the app is its own debugger. The Debu
 
 ## Details
 
-### The big picture
+### Implementation
 
 ```
 ┌──────────────── SwiftUI app (Sources/YTadless) ────────────────┐
@@ -74,7 +73,7 @@ There's no Web Inspector without a Mac, so the app is its own debugger. The Debu
   + WKContentRuleLists compiled from rules/network.txt + rules/cosmetic.txt
 ```
 
-The app is a thin native layer around long-lived `WKWebView`s that all load m.youtube.com and
+The app is a thin native layer around `WKWebView`s that all load m.youtube.com and
 share one website data store, so there's a single YouTube login:
 
 - **Browse views**, one per bottom-nav tab (Home, Subscriptions, You). The one on screen is
@@ -112,7 +111,7 @@ typed bridge.
 Requests YouTube needs for playback or uses to detect blockers (`googlevideo.com` media,
 `/api/stats/playback|watchtime|qoe`, `/youtubei/v1/log_event`) are deliberately never blocked.
 
-### Routing: why taps open the player
+### Routing:
 
 `router.js` catches link taps in the capture phase and classifies the URL. A tap on a video in a
 browse view is cancelled and sent to native as a `route` message. As backstops, a hook on
@@ -279,7 +278,4 @@ Debug › Capture, copy the capture into `js/fixtures/local/`, and run `npm test
 provisioning profile, which can then be installed from a link or a cable. See
 [tools/README.md](tools/README.md).
 
-## Disclaimer
 
-A personal project, not affiliated with YouTube or Google. Stripping ads goes against YouTube's
-Terms of Service. Use at your own risk.

@@ -2,7 +2,9 @@
 //
 // WKNavigationDelegate + WKUIDelegate for one webview. Full loads, server redirects,
 // target=_blank and window.open all go through WebViewStore.route (Router.decide). In-page taps
-// and SPA pushes are router.js's; they never reach here.
+// and SPA pushes are router.js's; they never reach here. A long-press on a video link adds
+// "Play next" / "Add to queue" (QueueController, Media/) and "Download" (DownloadController) to
+// WebKit's link menu.
 
 import UIKit
 import WebKit
@@ -67,6 +69,46 @@ final class WebNavigationDelegate: NSObject, WKNavigationDelegate, WKUIDelegate 
             webView.load(navigationAction.request)
         }
         return nil
+    }
+
+    /// Long-press on a link. For a video link, "Play next", "Add to queue" (QueueController) and
+    /// "Download" (DownloadController) come first, above WebKit's own items; other links keep WebKit's menu as is.
+    func webView(_ webView: WKWebView, contextMenuConfigurationFor elementInfo: WKContextMenuElementInfo) async -> UIContextMenuConfiguration? {
+        guard let url = elementInfo.linkURL, case .video(let request) = Router.classify(url) else {
+            return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { suggested in
+                UIMenu(children: suggested)
+            }
+        }
+        store?.debugLog.native(.debug, "Queue", "\(role.rawValue) long-press on \(request.id)")
+        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { suggested in
+            let queueActions = UIMenu(options: .displayInline, children: [
+                UIAction(title: "Play next", image: UIImage(systemName: "text.line.first.and.arrowtriangle.forward")) { _ in
+                    MainActor.assumeIsolated { AppServices.shared.media.queue.add(request, at: .next) }
+                },
+                UIAction(title: "Add to queue", image: UIImage(systemName: "text.badge.plus")) { _ in
+                    MainActor.assumeIsolated { AppServices.shared.media.queue.add(request, at: .end) }
+                },
+                UIAction(title: "Download", image: UIImage(systemName: "arrow.down.circle")) { _ in
+                    MainActor.assumeIsolated { AppServices.shared.media.downloads.download(videoId: request.id) }
+                },
+            ])
+            return UIMenu(children: [queueActions] + suggested)
+        }
+    }
+
+    /// A tap on the long-press preview opens the link the way a tap on it would.
+    func webView(_ webView: WKWebView, contextMenuForElement elementInfo: WKContextMenuElementInfo,
+                 willCommitWithAnimator animator: any UIContextMenuInteractionCommitAnimating) {
+        guard let url = elementInfo.linkURL else { return }
+        let role = role
+        animator.addCompletion { [weak self] in
+            MainActor.assumeIsolated {
+                guard let store = self?.store else { return }
+                if store.route(url, role: role, trigger: .click), Self.isWebURL(url) {
+                    webView.load(URLRequest(url: url))
+                }
+            }
+        }
     }
 
     // MARK: Helpers

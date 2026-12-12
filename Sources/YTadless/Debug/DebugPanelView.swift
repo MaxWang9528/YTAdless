@@ -1,9 +1,11 @@
 // DebugPanelView — owner: Module B (PLAN.md §6.2 Debug tooling, D19).
 //
-// The Debug sheet: the log (filter by origin and minimum level, newest first, selectable text),
-// filterHit counters and status, and actions: Capture (→ Files › YTadless › captures), Copy log,
-// Clear, reload either webview. The Settings tab is SettingsView (AppSettings); the Segments tab
-// is SegmentsView (what SponsorBlock / on-device detection will skip, with timestamps).
+// The Debug sheet: the log (filter by origin and minimum level, newest first, selectable text)
+// and actions: Capture (→ Files › YTadless › captures), Copy log, Clear, reload either webview.
+// Tabs: Log; History (HistoryView: every video played in the app, by day, like browser history);
+// Downloads (DownloadsView: saved videos); Info (when the app was built, status, the segments
+// SponsorBlock / on-device detection will skip (SegmentsView), and filterHit counters);
+// Settings (SettingsView, AppSettings).
 
 import SwiftUI
 import UIKit
@@ -14,7 +16,7 @@ struct DebugPanelView: View {
     let session: PlayerSession
     let log: DebugLog
 
-    enum Tab: String, CaseIterable { case log = "Log", segments = "Segments", counters = "Counters", settings = "Settings" }
+    enum Tab: String, CaseIterable { case log = "Log", history = "History", downloads = "Downloads", info = "Info", settings = "Settings" }
     enum OriginFilter: String, CaseIterable { case all = "All", browse = "Browse", player = "Player", native = "Native" }
 
     @Environment(\.dismiss) private var dismiss
@@ -46,9 +48,11 @@ struct DebugPanelView: View {
 
                 switch tab {
                 case .log: logList
-                case .segments:
-                    SegmentsView(store: store, session: session, log: log, board: AppServices.shared.media.segments)
-                case .counters: countersList
+                case .history:
+                    HistoryView(store: store, session: session, recorder: AppServices.shared.media.watchHistory)
+                case .downloads:
+                    DownloadsView(store: store, controller: AppServices.shared.media.downloads)
+                case .info: infoList
                 case .settings: SettingsView(store: store)
                 }
             }
@@ -135,17 +139,24 @@ struct DebugPanelView: View {
         }
     }
 
-    // MARK: Counters
+    // MARK: Info
 
-    private var countersList: some View {
+    private var infoList: some View {
         List {
+            Section {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Self.builtText).font(.headline)
+                    Text("Version \(WebViewStore.buildString)").font(.caption).foregroundStyle(.secondary)
+                }
+                .textSelection(.enabled)
+            }
             Section("Status") {
                 LabeledContent("Script errors", value: "\(log.scriptErrorCount)")
                 LabeledContent("Content rules", value: log.contentRulesStatus)
-                LabeledContent("Build", value: WebViewStore.buildString)
                 LabeledContent("Player", value: session.request?.watchURL.absoluteString ?? "—")
                 LabeledContent("Presentation", value: String(describing: session.presentation))
             }
+            SegmentsView(store: store, session: session, log: log, board: AppServices.shared.media.segments)
             Section("filterHit (both views)") {
                 let hits = log.filterHits.sorted { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }
                 if hits.isEmpty {
@@ -180,6 +191,15 @@ struct DebugPanelView: View {
     }
 
     // MARK: Formatting
+
+    /// "Built Dec 12, 2026 at 3:04 PM": the app binary's modification time. xtool has no build
+    /// phase to stamp a date in, and the time survives signing and install.
+    private static let builtText: String = {
+        guard let path = Bundle.main.executablePath,
+              let date = (try? FileManager.default.attributesOfItem(atPath: path))?[.modificationDate] as? Date
+        else { return "Build time unknown" }
+        return "Built " + date.formatted(date: .abbreviated, time: .shortened)
+    }()
 
     private static func rank(_ level: LogLevel) -> Int {
         switch level {
