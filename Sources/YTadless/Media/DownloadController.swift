@@ -38,6 +38,12 @@
 // the next launch schedules the lost ranges again.
 // The index (titles, states, jobs) is Application Support/downloads.json; the files are the
 // truth: a finished item whose file is gone (deleted in Files) is dropped on launch.
+// Details (offline player, 2026-12-15): right after a plan, WatchDetailsFetcher saves the watch
+// page's title, counts, channel, description and top comments with their first replies, plus the
+// images, to Application Support/downloads-meta/<id>/ (OfflineVideo). Best effort and in the
+// foreground (plain URLSession, under a UIKit background task): a failure never fails the video.
+// A download without details (made before this, or the fetch failed) is filled in later, once per
+// launch, when the app is active: the offline page shows a note until then.
 // Nothing here talks to the page. Only SignedInDownloader reads the webviews' cookies, and only
 // for the age-gated case above. Logs never contain googlevideo URLs (they carry tokens and the IP).
 
@@ -106,6 +112,12 @@ final class DownloadController {
     @ObservationIgnored private let transfers = BackgroundTransfers.shared
     @ObservationIgnored private var cachedVisitor: (value: String, date: Date)?
     @ObservationIgnored private let signedIn: SignedInDownloader
+    @ObservationIgnored private let detailsFetcher: WatchDetailsFetcher
+    /// Details being saved, per video (never part of `work`: they don't hold up a merge).
+    @ObservationIgnored private var detailsTasks: [String: Task<Void, Never>] = [:]
+    /// Videos whose details were already tried in this process (the backfill tries each once).
+    @ObservationIgnored private var detailsTried: Set<String> = []
+    @ObservationIgnored private var backfillTask: Task<Void, Never>?
     /// Planning, re-planning or assembling, one per video.
     @ObservationIgnored private var work: [String: (token: UUID, task: Task<Void, Never>)] = [:]
     /// The live background task of each part.
@@ -146,6 +158,7 @@ final class DownloadController {
         configuration.urlCache = nil
         urlSession = URLSession(configuration: configuration)
         signedIn = SignedInDownloader(log: { (player as? WebViewStore)?.debugLog })
+        detailsFetcher = WatchDetailsFetcher(log: { (player as? WebViewStore)?.debugLog })
         load()
         // Where the previous (foreground-only) version kept its files.
         try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: "downloads-tmp", directoryHint: .isDirectory))
@@ -153,14 +166,20 @@ final class DownloadController {
         transfers.activate()
         activeObserver = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification,
                                                                 object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.finishPendingAssemblies() }
+            MainActor.assumeIsolated {
+                self?.finishPendingAssemblies()
+                self?.backfillDetails()
+            }
         }
         backgroundObserver = NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification,
                                                                     object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.backgroundEntries += 1 }
         }
         busy += 1
-        Task { await self.reconcile() }
+        Task {
+            await self.reconcile()
+            self.backfillDetails()
+        }
     }
 
     // MARK: Files
@@ -242,6 +261,8 @@ final class DownloadController {
     /// Cancels it if running, deletes its file, and forgets it.
     func remove(_ id: String) {
         stop(id)
+        detailsTasks[id]?.cancel()
+        detailsTasks[id] = nil
         removeParts(id)
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }
         if let name = items[index].fileName {
@@ -250,6 +271,55 @@ final class DownloadController {
         try? FileManager.default.removeItem(at: Self.metaFolder(videoId: id))
         items.remove(at: index)
         save()
+    }
+
+    // MARK: Details (offline player)
+
+    /// Whether the watch-page details of `videoId` are on disk.
+    func hasDetails(_ videoId: String) -> Bool {
+        FileManager.default.fileExists(atPath: OfflineVideo.detailsFile(videoId: videoId, in: URL.applicationSupportDirectory).path)
+    }
+
+    /// Saves (or saves again) the details of `id`: description, counts, top comments, images.
+    func saveDetails(_ id: String, lengthSeconds: Int? = nil) {
+        detailsTasks[id]?.cancel()
+        detailsTried.insert(id)
+        let visitor = cachedVisitorIsFresh ? cachedVisitor?.value : nil
+        detailsTasks[id] = Task { [weak self] in
+            let background = BackgroundTask(name: "YTadless details \(id)")
+            defer { background.end() }
+            await self?.runDetails(id, visitorData: visitor, lengthSeconds: lengthSeconds)
+        }
+    }
+
+    private func runDetails(_ id: String, visitorData: String?, lengthSeconds: Int?) async {
+        defer { detailsTasks[id] = nil }
+        do {
+            let details = try await detailsFetcher.save(videoId: id, visitorData: visitorData, lengthSeconds: lengthSeconds)
+            log?.native(.info, Self.source, "\(id): details saved (\(details.comments.count) comments, \(details.images.count) images)")
+        } catch is CancellationError {
+        } catch {
+            log?.native(.warn, Self.source, "\(id): details not saved: \(Self.reason(error))")
+        }
+    }
+
+    /// Fills in the details of downloads that lack them (made before details existed, or the fetch
+    /// failed), one at a time, each once per launch, only while the app is active.
+    private func backfillDetails() {
+        guard backfillTask == nil, UIApplication.shared.applicationState == .active else { return }
+        let missing = items.filter { $0.state == .finished && !detailsTried.contains($0.id)
+            && detailsTasks[$0.id] == nil && !hasDetails($0.id) }.map(\.id)
+        guard !missing.isEmpty else { return }
+        log?.native(.info, Self.source, "details missing for \(missing.count) download(s); saving them")
+        backfillTask = Task { [weak self] in
+            for id in missing {
+                guard let self, !Task.isCancelled, UIApplication.shared.applicationState == .active else { break }
+                guard self.items.contains(where: { $0.id == id }), self.detailsTasks[id] == nil else { continue }
+                self.saveDetails(id)
+                await self.detailsTasks[id]?.value
+            }
+            self?.backfillTask = nil
+        }
     }
 
     // MARK: Planning
@@ -298,6 +368,7 @@ final class DownloadController {
             log?.native(.info, Self.source, "\(id): \(replan ? "re-plan: " : "")video itag \(choice.video.itag) \(choice.qualityLabel ?? "")\(audioText), \(choice.totalBytes.map { "\($0) bytes" } ?? "size unknown")")
             let fresh = DownloadJob(choice: choice, userAgent: plan.userAgent, availableAt: plan.availableAt, plannedAt: .now)
             launch(id, fresh: fresh, previous: item.job, replans: replan ? (item.job?.replans ?? 0) + 1 : 0)
+            if !replan { saveDetails(id, lengthSeconds: choice.lengthSeconds.map { Int($0) }) }
         } catch is CancellationError {
             // cancel() / remove() already updated the item.
         } catch {
