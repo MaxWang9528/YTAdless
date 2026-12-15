@@ -122,6 +122,14 @@ final class DownloadController {
     @ObservationIgnored private var busy = 0
     @ObservationIgnored private var owesEventsCompletion = false
     @ObservationIgnored private var activeObserver: (any NSObjectProtocol)?
+    @ObservationIgnored private var backgroundObserver: (any NSObjectProtocol)?
+    /// Times the app went to the background (a merge that saw one may have been interrupted).
+    @ObservationIgnored private var backgroundEntries = 0
+    /// Merges restarted in the foreground after an interruption, per video.
+    @ObservationIgnored private var mergeRestarts: [String: Int] = [:]
+    /// Streams googlevideo refused since the last re-plan, per video; a part of one landing
+    /// again resets the re-plan count.
+    @ObservationIgnored private var refused: [String: Set<DownloadJob.Kind>] = [:]
     private var log: DebugLog? { (player as? WebViewStore)?.debugLog }
 
     private static let source = "Download"
@@ -146,6 +154,10 @@ final class DownloadController {
         activeObserver = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification,
                                                                 object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.finishPendingAssemblies() }
+        }
+        backgroundObserver = NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification,
+                                                                    object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.backgroundEntries += 1 }
         }
         busy += 1
         Task { await self.reconcile() }
@@ -260,6 +272,7 @@ final class DownloadController {
             guard let self else { return }
             if self.work[id]?.token == token { self.work[id] = nil }
             self.busy -= 1
+            self.finishPendingAssemblies()
             self.settle()
         }
         work[id] = (token, task)
@@ -546,6 +559,8 @@ final class DownloadController {
         }
         let manager = FileManager.default
         let parts = BackgroundTransfers.partsFolder(videoId: id)
+        let startedActive = UIApplication.shared.applicationState == .active
+        let entriesAtStart = backgroundEntries
         do {
             try manager.createDirectory(at: Self.folder, withIntermediateDirectories: true)
             log?.native(.info, Self.source, "\(id): all \(job.parts.count) ranges on disk; merging")
@@ -574,14 +589,26 @@ final class DownloadController {
             removeParts(id)
             done[id] = nil
             inFlight[id] = nil
+            mergeRestarts[id] = nil
             save()
             log?.native(.info, Self.source, "\(id): saved downloads/\(name)")
         } catch is CancellationError {
             // cancel() / remove() already updated the item.
         } catch {
             let reason = Self.reason(error)
-            if UIApplication.shared.applicationState != .active {
-                // AVFoundation export may not run in the background: try again in the foreground.
+            // AVFoundation export may not run (or keep running) in the background: a merge that
+            // started there, or saw the app leave, is tried again in the foreground.
+            let interrupted = !startedActive || backgroundEntries != entriesAtStart
+                || UIApplication.shared.applicationState != .active
+            if interrupted, UIApplication.shared.applicationState == .active, mergeRestarts[id, default: 0] < 1 {
+                mergeRestarts[id, default: 0] += 1
+                log?.native(.warn, Self.source, "\(id): merging was interrupted (\(reason)); merging again")
+                update(id) {
+                    $0.state = .downloading
+                    $0.note = "Finishing…"
+                }
+                // runWork() calls finishPendingAssemblies() once this work has ended.
+            } else if interrupted, UIApplication.shared.applicationState != .active {
                 log?.native(.warn, Self.source, "\(id): merging in the background failed (\(reason)); finishing when the app opens")
                 update(id) {
                     $0.state = .downloading
@@ -594,9 +621,10 @@ final class DownloadController {
         }
     }
 
-    /// Assembles every download whose parts are all on disk (on becoming active).
+    /// Assembles every download whose parts are all on disk, in the foreground only (on becoming
+    /// active, and after each piece of work, for a merge that was interrupted).
     private func finishPendingAssemblies() {
-        guard reconciled else { return }
+        guard reconciled, UIApplication.shared.applicationState == .active else { return }
         for item in items where item.state == .downloading && work[item.id] == nil {
             guard let job = item.job else { continue }
             if job.isComplete(done: done[item.id] ?? doneOnDisk(job)) { assemble(item.id) }
@@ -833,8 +861,13 @@ extension DownloadController: BackgroundTransferListener {
                 inFlight[id]?[part] = nil
             }
             let learned = learnLengths(&job)
-            let wasReplanned = job.replans > 0
-            if wasReplanned { job.replans = 0 }  // fresh links work: allow re-plans again later
+            // The stream that was refused works again: allow re-plans later (links expire after
+            // ~6 h). A stream that keeps being refused still runs out of re-plans.
+            let wasReplanned = job.replans > 0 && refused[id]?.contains(part.kind) == true
+            if wasReplanned {
+                job.replans = 0
+                refused[id] = nil
+            }
             if learned || wasReplanned {
                 items[index].job = job
                 items[index].total = job.totalBytes
@@ -855,7 +888,8 @@ extension DownloadController: BackgroundTransferListener {
             }
         case .refused(let status):
             guard isCurrent else { return }
-            replan(id, because: "googlevideo answered HTTP \(status)")
+            refused[id, default: []].insert(part.kind)
+            replan(id, because: "googlevideo answered HTTP \(status) for the \(part.kind.rawValue)")
         case .transient(let reason, let resumeData):
             guard isCurrent else { return }
             retryPart(part, job: job, reason: reason, resumeData: resumeData)
