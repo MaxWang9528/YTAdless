@@ -85,6 +85,7 @@ public enum Router {
     }
 
     public static func decide(_ url: URL, role: WebRole, trigger: NavigationTrigger) -> RouteDecision {
+        if let offline = offlineDecision(url, role: role) { return offline }
         switch classify(url) {
         case .ignore, .signIn:
             return .allow
@@ -95,6 +96,17 @@ public enum Router {
         case .youtubePage(let page):
             return role == .browse ? .allow : .openInBrowse(page)
         }
+    }
+
+    /// Downloaded videos (OfflineVideo, offline player 2026-12-15): the player loads its own
+    /// `ytadless-offline://m.youtube.com/watch?v=ID` page; any other URL of that scheme, and any in
+    /// the browse view, goes nowhere. nil for every other scheme. `classify` still calls the scheme
+    /// `.external`, so `open`'s "already loaded" check never mistakes the offline page for the
+    /// online one.
+    static func offlineDecision(_ url: URL, role: WebRole) -> RouteDecision? {
+        guard url.scheme?.lowercased() == OfflineVideo.scheme else { return nil }
+        if role == .player, case .page = OfflineVideo.resource(for: url) { return .allow }
+        return .cancel
     }
 
     // ── Video links ───────────────────────────────────────────────────────────────────────────

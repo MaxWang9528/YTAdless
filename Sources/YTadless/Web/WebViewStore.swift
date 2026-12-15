@@ -8,6 +8,12 @@
 // list (D10), which is added before any view loads its first page. router.js posts `selectTab`
 // for a tap on another tab; `browseWebView` is always the tab on screen.
 //
+// Downloads (offline player 2026-12-15): `openDownloaded` plays a saved video in the same player
+// webview from `ytadless-offline://m.youtube.com/watch?v=ID` (OfflineSchemeHandler serves it), with
+// `session.request` the video's normal m.youtube.com request so history, queue and SponsorBlock
+// see a normal id. `offline` follows the player's URL, so `isPlayingDownloaded` is right however
+// the page got there or left (close, the next queued video, a reload).
+//
 // Routing: router.js posts `route` for in-page taps, SPA pushes and window.open; the navigation
 // and UI delegates (WebNavigationDelegate.swift) catch full loads and new windows. All of them
 // end in Router.decide and `perform`.
@@ -26,6 +32,12 @@ final class WebViewStore: PlayerControlling {
     /// Which tab is on screen and which tabs have loaded; PlayerLayoutView observes it.
     let tabs = BrowseTabState()
     let playerWebView: WKWebView
+    /// Which downloaded video the player shows from disk (nil = none); PlayerChrome observes it.
+    let offline = OfflinePlaybackState()
+    /// True while the player webview shows a downloaded copy (the offline page).
+    var isPlayingDownloaded: Bool { offline.videoId != nil }
+    /// Serves the offline page and the saved files to the player webview (kept for its lifetime).
+    private let offlineHandler: OfflineSchemeHandler
 
     /// The browse webview on screen.
     var browseWebView: WKWebView { browseWebView(for: tabs.selected) }
@@ -54,6 +66,7 @@ final class WebViewStore: PlayerControlling {
     private var hubSubscription: AnyObject?
     private var foregroundObserver: NSObjectProtocol?
     private var titleObservations: [NSKeyValueObservation] = []
+    private var playerURLObservation: NSKeyValueObservation?
 
     /// The compiled content-rule lists (empty until loaded); `applyContentRules` installs them.
     private(set) var contentRuleLists = ContentRuleLoader.Lists()
@@ -75,7 +88,17 @@ final class WebViewStore: PlayerControlling {
             browse[tab] = Self.makeWebView(role: .browse, scripts: plans[.browse] ?? [], hub: hub, log: log)
         }
         browseWebViews = browse
-        playerWebView = Self.makeWebView(role: .player, scripts: plans[.player] ?? [], hub: hub, log: log)
+        // DownloadController lives in MediaCoordinator, which is built after this store; the
+        // handler looks it up only when a request arrives.
+        let handler = OfflineSchemeHandler(log: log) { videoId in
+            let downloads = AppServices.shared.media.downloads
+            guard let file = downloads.savedFile(videoId: videoId),
+                  let item = downloads.items.first(where: { $0.id == videoId }) else { return nil }
+            return .init(file: file, title: item.title, author: item.author)
+        }
+        offlineHandler = handler
+        playerWebView = Self.makeWebView(role: .player, scripts: plans[.player] ?? [], hub: hub, log: log,
+                                         offlineHandler: handler)
         for (role, view) in BrowseTab.allCases.map({ (WebRole.browse, browse[$0]!) }) + [(.player, playerWebView)] {
             let delegate = WebNavigationDelegate(role: role, store: self)
             delegates.append(delegate)
@@ -97,6 +120,9 @@ final class WebViewStore: PlayerControlling {
             titleObservations.append(view.observe(\.title, options: [.new]) { [weak self] webView, _ in
                 MainActor.assumeIsolated { self?.updateBrowseTitle(webView.title, from: webView) }
             })
+        }
+        playerURLObservation = playerWebView.observe(\.url, options: [.initial, .new]) { [weak self] webView, _ in
+            MainActor.assumeIsolated { self?.updateOfflineState(webView.url) }
         }
         debugLog.native(.info, "WebViewStore", "user agent application name: \(SafariUserAgent.applicationName)")
 
@@ -174,6 +200,36 @@ final class WebViewStore: PlayerControlling {
         if session.presentation == .hidden {
             session.presentation = .expanded
         }
+    }
+
+    /// Plays a finished download in the player webview from disk (DownloadsView). The player shows
+    /// the offline page; `session.request` is the video's normal request.
+    func openDownloaded(videoId: String) {
+        guard let offlineURL = OfflineVideo.watchURL(videoId: videoId),
+              let watchURL = URL(string: "https://m.youtube.com/watch?v=\(videoId)"),
+              case .video(let request) = Router.classify(watchURL) else {
+            debugLog.native(.warn, "WebViewStore", "openDownloaded: invalid video id \(videoId)")
+            return
+        }
+        lastOpen = nil  // a tap on the online copy right after must still load it
+        if session.request?.id == videoId, playerWebView.url == offlineURL {
+            session.presentation = .expanded
+            debugLog.native(.info, "WebViewStore", "open downloaded \(videoId): already loaded; expanding")
+            return
+        }
+        debugLog.native(.info, "WebViewStore", "open downloaded \(videoId)")
+        session.request = request
+        session.playback = PlaybackState()
+        whenRulesReady { [weak self] in
+            self?.playerWebView.load(URLRequest(url: offlineURL))
+        }
+        session.presentation = .expanded
+    }
+
+    private func updateOfflineState(_ url: URL?) {
+        var id: String?
+        if let url, case .page(let videoId)? = OfflineVideo.resource(for: url) { id = videoId }
+        if offline.videoId != id { offline.videoId = id }
     }
 
     func close() {
@@ -359,7 +415,8 @@ final class WebViewStore: PlayerControlling {
 
     // MARK: Construction
 
-    private static func makeWebView(role: WebRole, scripts: [InjectedScript], hub: BridgeEventHub, log: DebugLog) -> WKWebView {
+    private static func makeWebView(role: WebRole, scripts: [InjectedScript], hub: BridgeEventHub, log: DebugLog,
+                                    offlineHandler: OfflineSchemeHandler? = nil) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()                  // one login for every view (D2)
         configuration.allowsInlineMediaPlayback = true               // every view (D14)
@@ -380,6 +437,10 @@ final class WebViewStore: PlayerControlling {
         controller.add(ScriptMessageProxy(role: role, hub: hub, log: log), contentWorld: .page,
                        name: ScriptConfig.messageHandlerName)
         configuration.userContentController = controller
+        // Downloaded videos (player only); must be set before the webview is created.
+        if let offlineHandler {
+            configuration.setURLSchemeHandler(offlineHandler, forURLScheme: OfflineVideo.scheme)
+        }
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = role == .browse
@@ -438,6 +499,13 @@ final class WebViewStore: PlayerControlling {
 final class BrowseTabState {
     var selected: BrowseTab = .home
     var loaded: Set<BrowseTab> = []
+}
+
+/// The downloaded video the player shows from disk, if any (WebViewStore follows the player's URL).
+@MainActor
+@Observable
+final class OfflinePlaybackState {
+    var videoId: String?
 }
 
 /// `applicationNameForUserAgent` (D17): WKWebView's UA plus Safari's tokens, so Google sign-in and

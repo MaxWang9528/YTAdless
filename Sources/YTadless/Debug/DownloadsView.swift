@@ -1,11 +1,11 @@
 // DownloadsView — owner: Module B (PLAN.md §6.2 Debug tooling; data from Module D, §6.8).
 //
 // The Downloads tab of the Debug panel: every video saved by DownloadController, newest first,
-// with its progress or why it failed. Tap a saved video to play it (the web player pauses);
-// swipe to delete; long-press for Share, Retry, Cancel and Delete. The files themselves are in
-// Files › On My iPhone › YTadless › downloads.
+// with its progress or why it failed. Tap a saved video to play it in the normal player from disk
+// (WebViewStore.openDownloaded: the offline watch page, offline player 2026-12-15) and close the
+// Debug panel; swipe to delete; long-press for Play, Share, Retry, Cancel and Delete. The files
+// themselves are in Files › On My iPhone › YTadless › downloads.
 
-import AVKit
 import SwiftUI
 import YTCore
 
@@ -13,7 +13,7 @@ struct DownloadsView: View {
     let store: WebViewStore
     let controller: DownloadController
 
-    @State private var playing: PlayingFile?
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List {
@@ -38,29 +38,18 @@ struct DownloadsView: View {
                                        description: Text("Long-press a video and choose Download, or tap the download button above an open video."))
             }
         }
-        .fullScreenCover(item: $playing) { file in
-            DownloadPlayer(url: file.url)
-        }
     }
 
     private func row(_ item: DownloadController.Item) -> some View {
         Button {
             if isFailed(item) {
                 controller.retry(item.id)
-            } else if let url = controller.fileURL(item) {
-                Task { try? await store.send(.pause) }
-                playing = PlayingFile(url: url)
+            } else if controller.savedFile(videoId: item.id) != nil {
+                play(item)
             }
         } label: {
             HStack(spacing: 12) {
-                AsyncImage(url: URL(string: "https://i.ytimg.com/vi/\(item.id)/mqdefault.jpg")) { image in
-                    image.resizable().aspectRatio(contentMode: .fill)
-                } placeholder: {
-                    Color.secondary.opacity(0.2)
-                }
-                .frame(width: 96, height: 54)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                .accessibilityHidden(true)
+                DownloadThumbnail(videoId: item.id)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(item.title)
                         .font(.subheadline)
@@ -73,6 +62,9 @@ struct DownloadsView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
+            if controller.savedFile(videoId: item.id) != nil {
+                Button("Play", systemImage: "play") { play(item) }
+            }
             if let url = controller.fileURL(item) {
                 ShareLink(item: url)
             }
@@ -115,6 +107,12 @@ struct DownloadsView: View {
         }
     }
 
+    private func play(_ item: DownloadController.Item) {
+        store.debugLog.native(.info, "Downloads", "play \(item.id) from disk")
+        store.openDownloaded(videoId: item.id)
+        dismiss()
+    }
+
     private func isFailed(_ item: DownloadController.Item) -> Bool {
         if case .failed = item.state { true } else { false }
     }
@@ -133,41 +131,35 @@ struct DownloadsView: View {
     }
 }
 
-private struct PlayingFile: Identifiable {
-    let url: URL
-    var id: URL { url }
-}
-
-/// A saved video, full screen, in the system player.
-private struct DownloadPlayer: View {
-    let url: URL
-    @State private var player: AVPlayer?
-    @Environment(\.dismiss) private var dismiss
+/// The thumbnail saved with the video's details (details.json `images[thumbnailURL]`, the same
+/// lookup as the offline page), else YouTube's. Resolved once per row, off the main thread.
+private struct DownloadThumbnail: View {
+    let videoId: String
+    @State private var url: URL?
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            Color.black.ignoresSafeArea()
-            if let player {
-                VideoPlayer(player: player)
-                    .ignoresSafeArea()
-            }
-            Button {
-                dismiss()
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(.black.opacity(0.5), in: Circle())
-            }
-            .padding()
-            .accessibilityLabel("Close")
+        AsyncImage(url: url) { image in
+            image.resizable().aspectRatio(contentMode: .fill)
+        } placeholder: {
+            Color.secondary.opacity(0.2)
         }
-        .onAppear {
-            let player = AVPlayer(url: url)
-            self.player = player
-            player.play()
+        .frame(width: 96, height: 54)
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .accessibilityHidden(true)
+        .task(id: videoId) {
+            url = await Self.resolve(videoId)
         }
-        .onDisappear { player?.pause() }
+    }
+
+    @concurrent
+    private nonisolated static func resolve(_ videoId: String) async -> URL? {
+        let support = URL.applicationSupportDirectory
+        if let data = try? Data(contentsOf: OfflineVideo.detailsFile(videoId: videoId, in: support)),
+           let details = try? JSONDecoder().decode(WatchDetails.self, from: data),
+           let remote = details.thumbnailURL, let name = details.images[remote], OfflineVideo.isPlainName(name) {
+            let file = OfflineVideo.imageFolder(videoId: videoId, in: support).appending(path: name)
+            if FileManager.default.fileExists(atPath: file.path) { return file }
+        }
+        return URL(string: "https://i.ytimg.com/vi/\(videoId)/mqdefault.jpg")
     }
 }

@@ -710,6 +710,51 @@
         "decision": "openInBrowse",
         "url": "https://m.youtube.com/library"
       }
+    },
+    {
+      "name": "player-offline-watch-stays",
+      "role": "player",
+      "trigger": "location",
+      "url": "ytadless-offline://m.youtube.com/watch?v=0e3GPea1Tyg",
+      "expect": {
+        "decision": "allow"
+      }
+    },
+    {
+      "name": "browse-offline-watch-cancelled",
+      "role": "browse",
+      "trigger": "click",
+      "url": "ytadless-offline://m.youtube.com/watch?v=0e3GPea1Tyg",
+      "expect": {
+        "decision": "cancel"
+      }
+    },
+    {
+      "name": "player-offline-resource-cancelled",
+      "role": "player",
+      "trigger": "click",
+      "url": "ytadless-offline://m.youtube.com/_offline/media?v=0e3GPea1Tyg",
+      "expect": {
+        "decision": "cancel"
+      }
+    },
+    {
+      "name": "player-offline-bad-id-cancelled",
+      "role": "player",
+      "trigger": "click",
+      "url": "ytadless-offline://m.youtube.com/watch?v=tooShort",
+      "expect": {
+        "decision": "cancel"
+      }
+    },
+    {
+      "name": "player-offline-other-host-cancelled",
+      "role": "player",
+      "trigger": "click",
+      "url": "ytadless-offline://example.com/watch?v=0e3GPea1Tyg",
+      "expect": {
+        "decision": "cancel"
+      }
     }
   ]
 }

@@ -36,6 +36,11 @@
     VIDEO_PATH: /^\/(?:shorts|live)\/[A-Za-z0-9_-]{11}\/?$/,   // /shorts/ID, /live/ID
     WATCH_PATH: '/watch',
     ANCHOR_TAG: 'a',
+    // = Router.offlineDecision / OfflineVideo (YTCore, 2026-12-15): a downloaded video's page,
+    // `ytadless-offline://m.youtube.com/watch?v=ID`, stays in the player; any other URL of that
+    // scheme, and any in browse, is cancelled by native.
+    OFFLINE_PROTOCOL: 'ytadless-offline:',
+    OFFLINE_HOST: 'm.youtube.com',
   });
 
   // Browse tabs. Everything mweb can change about them lives here.
@@ -86,6 +91,11 @@
     function leaves(url) {
       const protocol = url.protocol.toLowerCase();
       if (CONFIG.IN_PLACE_PROTOCOLS.includes(protocol)) return false;
+      if (protocol === CONFIG.OFFLINE_PROTOCOL) {
+        const page = url.hostname.toLowerCase() === CONFIG.OFFLINE_HOST && url.pathname === CONFIG.WATCH_PATH
+          && isVideoLink(CONFIG.WATCH_PATH, url.searchParams);
+        return !(role === 'player' && page);
+      }
       if (!CONFIG.WEB_PROTOCOLS.includes(protocol)) return true;         // mailto:, tel:, app links
       const host = url.hostname.toLowerCase();
       if (host === '') return false;

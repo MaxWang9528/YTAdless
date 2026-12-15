@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- watch.html — owner: Module D (PLAN.md §6.8). The offline watch page of a downloaded video,
+     served at ytadless-offline://m.youtube.com/watch?v=ID by Web/OfflineSchemeHandler. The player
+     DOM mirrors mweb's (js/fixtures/dom/2026-11-24-watch-skeleton-dQw4w9WgXcQ.html) so layout.js
+     and player-bridge.js work unchanged; watch.js fills in the video and the page content. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>YouTube</title>
+<link rel="stylesheet" href="/_offline/watch.css">
+</head>
+<body dir="ltr">
+<div id="player-container-id" class="player-container"><div id="player" class="player-api player-size"><div id="movie_player" class="html5-video-player"><div class="html5-video-container"><video class="html5-main-video" playsinline webkit-playsinline controls autoplay preload="auto"></video></div></div></div></div>
+<ytm-app id="app"><div class="player-placeholder-wrapper"><div class="player-size"></div></div><main id="yto-page" class="yto-page" aria-busy="true"></main></ytm-app>
+<script src="/_offline/watch.js"></script>
+</body>
+</html>

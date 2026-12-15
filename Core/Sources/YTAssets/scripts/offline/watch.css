@@ -1,0 +1,373 @@
+/* watch.css — owner: Module D (PLAN.md §6.8). The offline watch page (watch.html, watch.js).
+   Colours and type follow mweb's watch page (2026-11 captures): dark #0f0f0f / #f1f1f1 / #aaa,
+   light #fff / #0f0f0f / #606060, Roboto/Arial. The player rules stand in for mweb's own CSS,
+   which layout.js's watch view and video mode adjust (`.player-container{position:absolute}`,
+   `.player-size{padding-bottom:56.25%}`, fixture dom/2026-11-24-watch-skeleton-dQw4w9WgXcQ.html). */
+
+:root {
+  --yto-bg: #fff;
+  --yto-text: #0f0f0f;
+  --yto-secondary: #606060;
+  --yto-chip: rgba(0, 0, 0, 0.05);
+  --yto-chip-strong: rgba(0, 0, 0, 0.1);
+  --yto-link: #065fd4;
+  --yto-divider: rgba(0, 0, 0, 0.1);
+  --yto-placeholder: #c4c4c4;
+  --yto-badge-bg: rgba(6, 95, 212, 0.1);
+  --yto-badge-text: #065fd4;
+  --yto-creator-bg: rgba(0, 0, 0, 0.1);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --yto-bg: #0f0f0f;
+    --yto-text: #f1f1f1;
+    --yto-secondary: #aaa;
+    --yto-chip: rgba(255, 255, 255, 0.1);
+    --yto-chip-strong: rgba(255, 255, 255, 0.2);
+    --yto-link: #3ea6ff;
+    --yto-divider: rgba(255, 255, 255, 0.2);
+    --yto-placeholder: #3f3f3f;
+    --yto-badge-bg: rgba(62, 166, 255, 0.15);
+    --yto-badge-text: #3ea6ff;
+    --yto-creator-bg: rgba(255, 255, 255, 0.2);
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--yto-bg);
+  color: var(--yto-text);
+  font-family: Roboto, Arial, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Player (mweb skeleton) ─────────────────────────────────────────────── */
+
+.player-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 2;
+  background: #000;
+}
+
+.player-size {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+}
+
+#movie_player, .html5-video-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+video.html5-main-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+ytm-app {
+  display: block;
+}
+
+.player-placeholder-wrapper {
+  width: 100%;
+}
+
+/* ── Page ───────────────────────────────────────────────────────────────── */
+
+.yto-page {
+  display: block;
+  padding: 12px 12px 48px;
+}
+
+a {
+  color: var(--yto-link);
+  text-decoration: none;
+}
+
+.yto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 10px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 14px;
+  background: var(--yto-badge-bg);
+  color: var(--yto-badge-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.yto-badge svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.yto-badge-saved {
+  color: var(--yto-secondary);
+  font-weight: 400;
+}
+
+.yto-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  word-wrap: break-word;
+}
+
+.yto-meta {
+  margin-top: 6px;
+  color: var(--yto-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.yto-meta-more {
+  color: var(--yto-text);
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.yto-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: inherit;
+}
+
+.yto-channel-text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  min-width: 0;
+}
+
+.yto-channel-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--yto-text);
+}
+
+.yto-subscribers {
+  color: var(--yto-secondary);
+  font-size: 12px;
+}
+
+.yto-verified {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  vertical-align: -1px;
+  fill: var(--yto-secondary);
+}
+
+.yto-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--yto-placeholder);
+}
+
+.yto-avatar-small {
+  width: 24px;
+  height: 24px;
+}
+
+.yto-avatar-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  background: #7b5ea7;
+}
+
+.yto-avatar-small.yto-avatar-placeholder {
+  font-size: 11px;
+}
+
+.yto-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.yto-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: var(--yto-chip);
+  color: var(--yto-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.yto-description {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--yto-chip);
+  cursor: pointer;
+}
+
+.yto-description-head {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.yto-description-text {
+  margin-top: 4px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.yto-description.yto-collapsed .yto-description-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.yto-description-toggle {
+  display: block;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.yto-timestamp {
+  color: var(--yto-link);
+  cursor: pointer;
+}
+
+.yto-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 24px 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.yto-count {
+  color: var(--yto-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.yto-note {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--yto-chip);
+  color: var(--yto-secondary);
+}
+
+.yto-comment {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.yto-comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.yto-pinned, .yto-comment-header, .yto-heart {
+  color: var(--yto-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.yto-author {
+  color: var(--yto-secondary);
+  font-weight: 500;
+}
+
+.yto-author.yto-creator {
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--yto-creator-bg);
+  color: var(--yto-text);
+}
+
+.yto-comment-text {
+  margin-top: 2px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.yto-comment-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+  color: var(--yto-secondary);
+  font-size: 12px;
+}
+
+.yto-replies-toggle {
+  margin: 4px 0 0 -8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--yto-link);
+  font: 500 14px/20px Roboto, Arial, -apple-system, sans-serif;
+}
+
+.yto-replies-toggle[disabled] {
+  color: var(--yto-secondary);
+}
+
+.yto-replies {
+  margin-top: 4px;
+}
+
+.yto-replies[hidden] {
+  display: none;
+}
+
+.yto-replies .yto-comment {
+  padding: 6px 0;
+}
