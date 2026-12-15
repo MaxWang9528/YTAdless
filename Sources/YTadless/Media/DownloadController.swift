@@ -119,6 +119,20 @@ final class DownloadController {
         return Self.folder.appending(path: name)
     }
 
+    /// The saved MP4 of `videoId`, if it is downloaded and still on disk (OfflineSchemeHandler
+    /// serves it to the offline player page).
+    func savedFile(videoId: String) -> URL? {
+        guard let item = items.first(where: { $0.id == videoId }), let url = fileURL(item),
+              FileManager.default.fileExists(atPath: url.path) else { return nil }
+        return url
+    }
+
+    /// Application Support/downloads-meta/<id>: the saved watch-page details and images
+    /// (OfflineVideo, WatchDetailsFetcher).
+    static func metaFolder(videoId: String) -> URL {
+        OfflineVideo.folder(videoId: videoId, in: URL.applicationSupportDirectory)
+    }
+
     // MARK: Actions
 
     /// Starts downloading `videoId` (no-op while it is already downloading or saved).
@@ -163,6 +177,7 @@ final class DownloadController {
             try? FileManager.default.removeItem(at: Self.folder.appending(path: name))
         }
         removeTemp(id)
+        try? FileManager.default.removeItem(at: Self.metaFolder(videoId: id))
         items.remove(at: index)
         save()
     }
