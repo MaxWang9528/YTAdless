@@ -102,7 +102,7 @@ YTadless/
     ├── package.json       P0   node --test; jsdom is the only devDependency
     ├── test/harness.mjs   P0   simulated page: loads manifest scripts, fake bridge, fake fetch/XHR
     ├── test/<script>.test.mjs  owned by the script's owner
-    ├── fixtures/          player/ feed/ html/ dom/ bridge/  (local/ is gitignored: signed-in captures)
+    ├── fixtures/          player/ feed/ html/ dom/ bridge/ next/  (local/ is gitignored: signed-in captures)
     └── tools/             capture.mjs, report.mjs (A)
 ```
 
@@ -923,15 +923,28 @@ ignores `HTMLMediaElement.volume`, and Web Audio risks breaking background audio
   `visitorData(fromPage:)`, `playerRequest`, `choose` (H.264 MP4 video ≤ 1080p plus the best AAC
   audio of the default track, never DRC or dubbed copies; progressive MP4 as a fallback),
   `fileName`, and `chunks` (10 MiB, like yt-dlp).
-- **Fetching.** `DownloadController` (Media/, owned by MediaCoordinator) works in three steps:
-  - It reads an anonymous visitorData from m.youtube.com and caches it for 6 h. A LOGIN_REQUIRED
-    answer refreshes it once.
-  - It POSTs `/player`, then GETs both streams in ranges into Caches/downloads-tmp.
-  - It muxes them with AVFoundation passthrough, with no re-encoding, into
-    `Documents/downloads/<title> [<id>].mp4`.
+- **Fetching (background since 2026-12-15).** `DownloadController` (Media/, owned by MediaCoordinator):
+  - Planning is quick and runs right after the tap, under a UIKit background task. It reads an
+    anonymous visitorData from m.youtube.com, cached for 6 h; a LOGIN_REQUIRED answer refreshes it once.
+    Then it POSTs `/player`.
+  - The plan becomes a `DownloadJob` (YTCore/Download, with tests), saved in the item. **Every** 10 MiB
+    range of both streams goes to one background `URLSession` (`BackgroundTransfers`,
+    `com.example.YTadless.downloads`) at once, so iOS keeps downloading while the app is suspended or
+    gone. A task is tagged `v1|<id>|<kind>|<itag>|<index>|<start>|<end>`. Finished ranges are moved
+    into Application Support/downloads-parts/<id>/ inside the delegate callback.
+  - The signed-in route's ad hold is the tasks' `earliestBeginDate`.
+  - Errors: network errors, 5xx and short replies retry the range. A 403/404/410 re-plans, keeping
+    the parts when the itags and sizes match.
+  - When the last range lands, the parts are joined per stream and muxed with AVFoundation
+    passthrough into `Documents/downloads/<title> [<id>].mp4`.
+  - `AppDelegate` (`@UIApplicationDelegateAdaptor`, user-approved edit of YTadlessApp.swift, 2026-12-15)
+    keeps iOS's background-events handler and calls it once that work is done.
+  - On launch, `reconcile` matches the session's live tasks to the saved jobs: it re-queues lost
+    ranges and assembles complete jobs.
+  - Force-quitting from the app switcher cancels the transfers (an iOS rule). The next launch
+    re-queues them.
 
-  These requests are anonymous and send no cookies (the session has its own in-memory jar). The
-  index lives in Application Support/downloads.json.
+  The anonymous requests send no cookies. The index lives in Application Support/downloads.json.
 - **Age-restricted videos (added 2026-12-12, user decision: use the signed-in account).** When
   the anonymous answer is age-gated (yt-dlp `_is_agegated`), or still a bot check after fresh
   visitors, and Settings › Downloads › "Use my account for age-restricted downloads" is on (the
@@ -960,10 +973,39 @@ ignores `HTMLMediaElement.volume`, and Web Audio risks breaking background audio
   broke yt-dlp-ejs too: take both `scripts/ejs` files and their hashes from the next yt-dlp
   release (see `scripts/ejs/README.md`). Made-for-kids videos fail with VISIONOS. yt-dlp falls
   back to `ios_producer` for those, and that fallback isn't built here.
-- **The tab.** `DownloadsView` (Debug/) shows progress or the failure reason. Tap a saved video to
-  play it (AVKit; the web player pauses), or tap a failed one to retry. Swipe to delete. The
-  long-press menu has Share, Retry, Cancel and Delete. Files › YTadless › downloads shows the
-  same files.
+- **Details (added 2026-12-15, user request).** Right after planning, `WatchDetailsFetcher` (Media/)
+  saves the watch page's text around the video into Application Support/downloads-meta/<id>/
+  (`details.json` plus `img/`):
+  - Data: title, counts, the channel, the description with its links and timestamps, and the top 30
+    comments with the first 5 replies of each. Also the thumbnail and avatars.
+  - Requests: anonymous WEB `/youtubei/v1/next`, two comment pages, then one replies continuation per
+    thread.
+  - Contract: `WatchDetails` (YTCore/Download/OfflineVideo.swift; sample in
+    `TestVectors/watch-details/`). `WatchDetailsParser` is tested against `js/fixtures/next/`.
+  - It is best effort and never fails the video. Downloads without details are filled in once per
+    launch while the app is active.
+  - When it breaks: re-capture `/next` responses and compare their paths with the parser's (data
+    sits in `frameworkUpdates…commentEntityPayload`, joined on `commentKey`).
+- **Offline player (added 2026-12-15).** A download opens in the **real player webview**:
+  `WebViewStore.openDownloaded` loads `ytadless-offline://m.youtube.com/watch?v=ID`.
+  - `OfflineSchemeHandler` (Web/) serves the page (`YTAssets/scripts/offline/`), the details, the
+    images and the MP4, with Range support from YTCore `ByteRange`, capped at 4 MiB per answer. It is
+    registered on the player configuration only.
+  - Router allows that URL in the player role only.
+  - The page copies mweb's player skeleton, so layout.js modes, player-bridge, background play, PiP
+    and the queue work unchanged.
+  - It assigns `ytInitialPlayerResponse`, so hooks.js emits `playerResponse` for videoMeta and the
+    lock screen.
+  - It renders the details as text only. When they weren't saved, it gets a stub with
+    `savedAt: ""` and shows a note.
+  - **Indicator:** a "Downloaded" badge above the title, plus a "Downloaded" capsule in place of the
+    header's download button.
+  - `session.request` stays the canonical m.youtube.com request, so history and SponsorBlock see a
+    normal id.
+- **The tab.** `DownloadsView` (Debug/) shows progress or the failure reason:
+  - Tap a saved video to play it in the player; the Debug panel closes. Tap a failed one to retry.
+  - Swipe to delete. The long-press menu has Play, Share, Retry, Cancel and Delete.
+  - Files › YTadless › downloads shows the same files.
 
 ## 7. Testing strategy (details and commands in CLAUDE.md)
 
