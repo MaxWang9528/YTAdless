@@ -131,7 +131,8 @@ struct PlayerLayoutView: View {
             onPiP: startPiP,
             sleepTimer: AppServices.shared.media.sleepTimer,
             queue: AppServices.shared.media.queue,
-            downloads: AppServices.shared.media.downloads
+            downloads: AppServices.shared.media.downloads,
+            isPlayingDownloaded: store.isPlayingDownloaded
         )
         switch layout.chrome {
         case .none:

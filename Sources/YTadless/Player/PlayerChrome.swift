@@ -3,7 +3,8 @@
 // Styled after the YouTube app (user decision, 2026-11-24):
 // - Expanded: a slim strip above the watch view with PiP on the left (user decision 2026-12-12:
 //   no collapse chevron), a grabber, and on the right download (DownloadController; progress
-//   while it runs, a check once saved), a ladybug that opens Debug, the sleep timer (moon; its
+//   while it runs, a check once saved; while the player plays a downloaded copy from disk, a filled
+//   badge reading "Downloaded" instead, offline player 2026-12-15), a ladybug that opens Debug, the sleep timer (moon; its
 //   countdown next to it when armed) and the play queue (its count when not empty; a sheet to
 //   play, reorder and remove). Drag it, or the video itself (VideoSwipeDown), down to minimize.
 //   YouTube's own controls do the rest.
@@ -25,6 +26,8 @@ struct PlayerChromeActions {
     let sleepTimer: SleepTimerController
     let queue: QueueController
     let downloads: DownloadController
+    /// The player shows a downloaded copy from disk (WebViewStore.isPlayingDownloaded).
+    var isPlayingDownloaded: Bool = false
 
     /// The video in the player, if known.
     var videoId: String? { playback.meta?.videoId ?? playback.snapshot.videoId }
@@ -46,7 +49,11 @@ struct ExpandedHeader: View {
                 ChromeButton(systemName: actions.isInPiP ? "pip.exit" : "pip.enter",
                              label: "Picture in Picture", action: actions.onPiP)
                 Spacer(minLength: 0)
-                DownloadButton(actions: actions)
+                if actions.isPlayingDownloaded {
+                    DownloadedBadge()
+                } else {
+                    DownloadButton(actions: actions)
+                }
                 // Debug (user decision 2026-11-27): the floating ladybug is gone; while a video
                 // is open, Debug sits here with the sleep timer and PiP (DebugEntryView opens it).
                 ChromeButton(systemName: "ladybug", label: "Debug and Settings") {
@@ -64,6 +71,26 @@ struct ExpandedHeader: View {
             QueueSheet(controller: actions.queue)
                 .presentationDetents([.medium, .large])
         }
+    }
+}
+
+/// Shown in place of the download button while a downloaded copy plays from disk.
+private struct DownloadedBadge: View {
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "arrow.down.circle.fill")
+                .font(.body)
+            Text("Downloaded")
+                .font(.caption.weight(.semibold))
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .foregroundStyle(Color.accentColor)
+        .background(Color.accentColor.opacity(0.15), in: Capsule())
+        .frame(minHeight: 44)
+        .padding(.horizontal, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Playing downloaded video")
     }
 }
 

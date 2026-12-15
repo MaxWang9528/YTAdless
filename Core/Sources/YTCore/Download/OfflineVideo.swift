@@ -13,6 +13,11 @@
 //     and every injected script's video-id parsing works unchanged.
 //   - Where the details live on disk: Application Support/downloads-meta/<videoId>/details.json,
 //     images in …/<videoId>/img/<name>. Never in Documents (Files shows Documents/downloads).
+//   - Details not saved (a download made before details existed, or the details fetch failed):
+//     the scheme handler still answers `/_offline/details?v=ID`, with a minimal WatchDetails made
+//     from the Downloads list (title, the author as the channel name, no comments) and
+//     `savedAt: ""`. The page treats `savedAt == ""` as "details weren't saved" and shows a short
+//     note where the comments would be.
 
 import Foundation
 
