@@ -1,0 +1,777 @@
+{
+ "onResponseReceivedEndpoints": [
+  {
+   "appendContinuationItemsAction": {
+    "continuationItems": [
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZnJwQ29VYlZrICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZnJwQ29VYlZrICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KfrpCoUbVk",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZndIY1NzclZCICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZndIY1NzclZCICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KfwHcSsrVB",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZ0loRWJCMFAwICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZ0loRWJCMFAwICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KgIhEbB0P0",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaHU5am52d3ZvICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaHU5am52d3ZvICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9Khu9jnvwvo",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaWM1SGVLbHZtICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaWM1SGVLbHZtICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9Kic5HeKlvm",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLcFUyLW9GWFI5ICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLcFUyLW9GWFI5ICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KpU2-oFXR9",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHdySzdDOE01ICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHdySzdDOE01ICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KtwrK7C8M5",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHg4ZVNKM1Q0ICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHg4ZVNKM1Q0ICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9Ktx8eSJ3T4",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMMzl6ZTN3S1ZRICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMMzl6ZTN3S1ZRICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9L39ze3wKVQ",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "commentViewModel": {
+       "commentKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMNnlWU0JvU0JwICgoAQ%3D%3D",
+       "sharedKey": "EgAgKygB",
+       "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMNnlWU0JvU0JwICwoAQ%3D%3D",
+       "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9L6yVSBoSBp",
+       "inlineRepliesKey": "empty_inline_replies"
+      }
+     },
+     {
+      "continuationItemRenderer": {
+       "button": {
+        "buttonRenderer": {
+         "text": {
+          "runs": [
+           {
+            "text": "Show more replies"
+           }
+          ]
+         },
+         "icon": {
+          "iconType": "SUBDIRECTORY_ARROW_RIGHT"
+         },
+         "command": {
+          "continuationCommand": {
+           "token": "Eg0SC3Jmc2NWUzB2dGJ3GAYy2gEKU2dldF9jb21tZW50X3dpdGhfcmVwbGllc19zdHJlYW0tLUNnZ0lnQVFWRjdmUk9CSUZDS0FnR0FFaURnb01DTGZQMklJR0VLajRsdmdDVUFCWUFRGlASGlVneHFjZWszUlV6eFd2LTRWcUI0QWFBQkFnIgIIACoYVUM4YnV0SVNGd1QtV2w3RVYwaFVLMEJRMgtyZnNjVlMwdnRid0ABSDKCAQIIASgKQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZw%3D%3D",
+           "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+          }
+         }
+        }
+       }
+      }
+     }
+    ],
+    "targetId": "comment-replies-item-Ugxqcek3RUzxWv-4VqB4AaABAg"
+   }
+  }
+ ],
+ "frameworkUpdates": {
+  "entityBatchUpdate": {
+   "mutations": [
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZnJwQ29VYlZrICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZnJwQ29VYlZrICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KfrpCoUbVk",
+        "content": {
+         "content": "Am I first? Would be kinda cool."
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@NiceGriffin",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZnJwQ29VYlZrICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UC11MpIC39fj8peKbY6NLHvQ",
+        "displayName": "@NiceGriffin",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_k-VCnK0DU2f-w9Ty1PnQNpWysAch0iKjlIUJ6P56vIVw=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UC11MpIC39fj8peKbY6NLHvQ",
+           "canonicalBaseUrl": "/@NiceGriffin"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "95",
+        "likeCountNotliked": "94",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 94 other people",
+        "likeCountA11y": "94 likes",
+        "replyCountA11y": "12 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZnJwQ29VYlZrICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZnJwQ29VYlZrICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZndIY1NzclZCICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZndIY1NzclZCICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KfwHcSsrVB",
+        "content": {
+         "content": " @NiceGriffin  ye",
+         "commandRuns": [
+          {
+           "startIndex": 0,
+           "length": 14,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UC11MpIC39fj8peKbY6NLHvQ",
+              "canonicalBaseUrl": "/channel/UC11MpIC39fj8peKbY6NLHvQ"
+             }
+            }
+           }
+          }
+         ]
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@amineelarif7001",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZndIY1NzclZCICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCxokbpCHorPBvN-UQeZo1hg",
+        "displayName": "@amineelarif7001",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_n9CFihyY1qQeBGkY_fkuJU1ALVa8LMzmFoUaCN5TKCQzg=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCxokbpCHorPBvN-UQeZo1hg",
+           "canonicalBaseUrl": "/@amineelarif7001"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "30",
+        "likeCountNotliked": "29",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 29 other people",
+        "likeCountA11y": "29 likes",
+        "replyCountA11y": "2 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZndIY1NzclZCICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZndIY1NzclZCICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZ0loRWJCMFAwICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZ0loRWJCMFAwICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KgIhEbB0P0",
+        "content": {
+         "content": "$49/month is too much 😢"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@swallowedinthesea11",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZ0loRWJCMFAwICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCg4JsXqhQXcBqElvYfqe7SA",
+        "displayName": "@swallowedinthesea11",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_kiWwFAKq5MCQNPdiL7_OSKAcg5yjnT4Aj_b7jj7DT-0WM=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCg4JsXqhQXcBqElvYfqe7SA",
+           "canonicalBaseUrl": "/@swallowedinthesea11"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "71",
+        "likeCountNotliked": "70",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 70 other people",
+        "likeCountA11y": "70 likes",
+        "replyCountA11y": "10 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZ0loRWJCMFAwICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLZ0loRWJCMFAwICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaHU5am52d3ZvICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaHU5am52d3ZvICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9Khu9jnvwvo",
+        "content": {
+         "content": "18 hours wow"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@ML7Michael",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaHU5am52d3ZvICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCFgKWOYjG4EzAR2SL2Io1uQ",
+        "displayName": "@ML7Michael",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/E9_oPuevlmnhHM3DXXc0Lg2e477AV4_zNbR6sCWvU8N2TWenZ30Y1xLGaDW3hYmsoQMASdW5=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCFgKWOYjG4EzAR2SL2Io1uQ",
+           "canonicalBaseUrl": "/@ML7Michael"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "12",
+        "likeCountNotliked": "11",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 11 other people",
+        "likeCountA11y": "11 likes",
+        "replyCountA11y": "1 reply",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaHU5am52d3ZvICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaHU5am52d3ZvICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaWM1SGVLbHZtICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaWM1SGVLbHZtICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9Kic5HeKlvm",
+        "content": {
+         "content": "lol me when broke"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@ntg2793",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaWM1SGVLbHZtICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCZhmOgc9-hx-UnYPW0DSFSA",
+        "displayName": "@ntg2793",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/6-oEpSteSsT69Le2OoYRGSlWB1mj8K-7xM5nCkGUqv69wvb1htaSmXzjmO37o3EoGkm25Q3j0g=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCZhmOgc9-hx-UnYPW0DSFSA",
+           "canonicalBaseUrl": "/@ntg2793"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "15",
+        "likeCountNotliked": "14",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 14 other people",
+        "likeCountA11y": "14 likes",
+        "replyCountA11y": "0 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaWM1SGVLbHZtICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLaWM1SGVLbHZtICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLcFUyLW9GWFI5ICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLcFUyLW9GWFI5ICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KpU2-oFXR9",
+        "content": {
+         "content": " @swallowedinthesea11  to less u mean",
+         "commandRuns": [
+          {
+           "startIndex": 0,
+           "length": 22,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCg4JsXqhQXcBqElvYfqe7SA",
+              "canonicalBaseUrl": "/channel/UCg4JsXqhQXcBqElvYfqe7SA"
+             }
+            }
+           }
+          }
+         ]
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@xtgamermo2859",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLcFUyLW9GWFI5ICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCTap_bRqrJMQQE8mtPVAfkg",
+        "displayName": "@xtgamermo2859",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/T3obk4o201af1djEWvmelPcHA6rVOKyQjfQK8cM8-PcNf9_E9iT-fihLSx3i02OmKMT1lWnhRw=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCTap_bRqrJMQQE8mtPVAfkg",
+           "canonicalBaseUrl": "/@xtgamermo2859"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "9",
+        "likeCountNotliked": "8",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 8 other people",
+        "likeCountA11y": "8 likes",
+        "replyCountA11y": "1 reply",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLcFUyLW9GWFI5ICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLcFUyLW9GWFI5ICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHdySzdDOE01ICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHdySzdDOE01ICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9KtwrK7C8M5",
+        "content": {
+         "content": "what do I watch after this"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@redhood1499",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHdySzdDOE01ICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCfLoRXHptwoNK5MVuNapdBA",
+        "displayName": "@redhood1499",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_kFAv2Zt-0eu1boYtRfunzVs-DiNW9IBgTSXoUAjl4=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCfLoRXHptwoNK5MVuNapdBA",
+           "canonicalBaseUrl": "/@redhood1499"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "24",
+        "likeCountNotliked": "23",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 23 other people",
+        "likeCountA11y": "23 likes",
+        "replyCountA11y": "3 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHdySzdDOE01ICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHdySzdDOE01ICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHg4ZVNKM1Q0ICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHg4ZVNKM1Q0ICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9Ktx8eSJ3T4",
+        "content": {
+         "content": "Yes i want his css courses,,"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@momojuly261",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHg4ZVNKM1Q0ICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCpPgMMYgJzO1QDjEYRSx8-A",
+        "displayName": "@momojuly261",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_mHK9vMoUDDO2UJBoaEVbpvMrSD_ah9DozfPF6MQak=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCpPgMMYgJzO1QDjEYRSx8-A",
+           "canonicalBaseUrl": "/@momojuly261"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "8",
+        "likeCountNotliked": "7",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 7 other people",
+        "likeCountA11y": "7 likes",
+        "replyCountA11y": "0 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHg4ZVNKM1Q0ICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlLdHg4ZVNKM1Q0ICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMMzl6ZTN3S1ZRICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMMzl6ZTN3S1ZRICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9L39ze3wKVQ",
+        "content": {
+         "content": " @swallowedinthesea11  u mean too less....he deserves way more.",
+         "commandRuns": [
+          {
+           "startIndex": 0,
+           "length": 22,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCg4JsXqhQXcBqElvYfqe7SA",
+              "canonicalBaseUrl": "/channel/UCg4JsXqhQXcBqElvYfqe7SA"
+             }
+            }
+           }
+          }
+         ]
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@benjamin_8904",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMMzl6ZTN3S1ZRICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCALf0cMuoe-BmDsFZcOo55Q",
+        "displayName": "@benjamin_8904",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_lfrjW8B1dlVqilwxHrRuGsR_2CkUOxXP5EtSUOAiHOzaA=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCALf0cMuoe-BmDsFZcOo55Q",
+           "canonicalBaseUrl": "/@benjamin_8904"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "37",
+        "likeCountNotliked": "36",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 36 other people",
+        "likeCountA11y": "36 likes",
+        "replyCountA11y": "0 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMMzl6ZTN3S1ZRICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMMzl6ZTN3S1ZRICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMNnlWU0JvU0JwICgoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMNnlWU0JvU0JwICgoAQ%3D%3D",
+       "properties": {
+        "commentId": "Ugxqcek3RUzxWv-4VqB4AaABAg.9KfqSt2yyXD9L6yVSBoSBp",
+        "content": {
+         "content": "Lit"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 1,
+        "authorButtonA11y": "@notsurefornow69",
+        "toolbarStateKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMNnlWU0JvU0JwICwoAQ%3D%3D"
+       },
+       "author": {
+        "channelId": "UCtMy19DiXoxJKTc9Ap6rGMQ",
+        "displayName": "@notsurefornow69",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/xjmTkbXORkA1cyvUma76YOZu8pId5HwML0vBx2wCqCWgNKUEqVAqqntU7xIO3t1Pp9IGyndv=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCtMy19DiXoxJKTc9Ap6rGMQ",
+           "canonicalBaseUrl": "/@notsurefornow69"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "4",
+        "likeCountNotliked": "3",
+        "replyCount": "",
+        "likeButtonA11y": "Like this reply along with 3 other people",
+        "likeCountA11y": "3 likes",
+        "replyCountA11y": "0 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @freecodecamp"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMNnlWU0JvU0JwICwoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EjFVZ3hxY2VrM1JVenhXdi00VnFCNEFhQUJBZy45S2ZxU3QyeXlYRDlMNnlWU0JvU0JwICwoAQ%3D%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    }
+   ],
+   "timestamp": {
+    "seconds": "1797375360",
+    "nanos": 563539667
+   }
+  }
+ }
+}
