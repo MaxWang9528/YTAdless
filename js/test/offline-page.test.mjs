@@ -229,3 +229,35 @@ test('watch.js › without the injected scripts › still renders and never thro
   assert.equal(document.querySelectorAll('#yto-comments > .yto-comment').length, 2);
   assert.equal(page.pageErrors.length, 0);
 });
+
+// Real-shaped data: WatchDetailsParser's output for the committed /next fixtures
+// (Core/Tests/YTCoreTests/WatchDetailsSeamTests.swift keeps this vector in step with the parser).
+const REAL_FIXTURE = '2026-12-15-assembled-rfscVS0vtbw.json';
+const REAL = readJSON(PATHS.vectors, 'watch-details', REAL_FIXTURE);
+
+test(`watch.js › ${REAL_FIXTURE} › renders parser output: every comment, its links and replies, images mapped or placeholders`, async (t) => {
+  const real = { ...REAL, videoId: ID };   // the page's URL id
+  const { page, document } = await offlinePage(t, { details: real });
+  assert.equal(document.querySelector('.yto-title').textContent, REAL.title);
+  assert.equal(document.querySelector('#yto-description .yto-description-text').textContent, REAL.description.text);
+  const descLinks = document.querySelectorAll('#yto-description .yto-description-text a');
+  assert.equal(descLinks.length, REAL.description.links.length, 'one anchor per description link');
+  for (const [i, link] of REAL.description.links.entries()) {
+    assert.equal(descLinks[i].textContent, REAL.description.text.slice(link.start, link.start + link.length));
+  }
+  const nodes = document.querySelectorAll('#yto-comments > .yto-comment');
+  assert.equal(nodes.length, REAL.comments.length, 'every saved comment');
+  for (const [i, c] of REAL.comments.entries()) {
+    const node = nodes[i];
+    assert.equal(node.querySelector('.yto-comment-text').textContent, c.text, `comment ${c.id} text`);
+    const replyNodes = node.querySelectorAll('.yto-replies .yto-comment');
+    assert.equal(replyNodes.length, c.replies.length, `comment ${c.id} replies`);
+    for (const [j, r] of c.replies.entries()) {
+      assert.equal(replyNodes[j].querySelector('.yto-comment-text').textContent, r.text, `reply ${r.id} text`);
+    }
+  }
+  assert.ok(REAL.comments.some((c) => c.replies.length > 0), 'the vector has replies');
+  const imgs = [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'));
+  assert.ok(imgs.every((src) => src.startsWith('/_offline/image?v=')), 'only saved images load, never remote ones');
+  assertClean(page);
+});

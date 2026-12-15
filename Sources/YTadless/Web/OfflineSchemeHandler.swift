@@ -32,8 +32,9 @@ final class OfflineSchemeHandler: NSObject, WKURLSchemeHandler {
 
     /// Bytes per didReceive(data).
     private static let chunkSize = 1 << 20
-    /// Bytes per 206 answer (ByteRange). If playback stalls at a cap boundary on device, set 0
-    /// (no cap: the whole requested range is streamed in chunks).
+    /// Bytes per 206 answer (ByteRange). If playback stalls at a cap boundary on device, raise it
+    /// (e.g. 32 MiB). Never 0: an uncapped `bytes=0-` streams the whole file into WebKit as fast as
+    /// the disk reads, with no backpressure, and a large download can get the app killed for memory.
     private static let rangeCap: Int64 = ByteRange.defaultCap
     private static let source = "Offline"
 
