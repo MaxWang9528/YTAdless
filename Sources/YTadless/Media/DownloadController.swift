@@ -25,6 +25,12 @@
 //      through earliestBeginDate); a 403/404/410 (expired or refused links) asks /player again
 //      (a re-plan, CONFIG.maxReplans) and keeps the parts on disk when the fresh plan has the same
 //      itags and sizes (DownloadJob.isCompatible).
+//   3b. In-app fallback (2026-12-15): on device googlevideo refused every background range (403)
+//      while the same links worked from the app. So the first 403 of a background range first
+//      fetches 1 KiB of that link from the app (ForegroundTransfers.probe): if that works, the
+//      video's remaining ranges download inside the app (ForegroundTransfers; in the background
+//      only as long as iOS allows, then on return); if not, the links are bad and /player is asked
+//      again as above. Per process: after a relaunch the background session is tried first again.
 //   4. When the last range lands: the parts are concatenated per stream and muxed without
 //      re-encoding (AVFoundation passthrough) into Documents/downloads/<title> [<id>].mp4, under
 //      a UIKit background task; the parts are deleted after the move. If merging fails while the
@@ -110,6 +116,12 @@ final class DownloadController {
     @ObservationIgnored private let player: any PlayerControlling
     @ObservationIgnored private let urlSession: URLSession
     @ObservationIgnored private let transfers = BackgroundTransfers.shared
+    /// The in-app fallback for videos whose links the background session gets refused.
+    @ObservationIgnored private let inApp: ForegroundTransfers
+    /// Videos downloading inside the app (this process).
+    @ObservationIgnored private var inAppVideos: Set<String> = []
+    /// Videos whose refused link is being checked from the app.
+    @ObservationIgnored private var probing: Set<String> = []
     @ObservationIgnored private var cachedVisitor: (value: String, date: Date)?
     @ObservationIgnored private let signedIn: SignedInDownloader
     @ObservationIgnored private let detailsFetcher: WatchDetailsFetcher
@@ -157,6 +169,7 @@ final class DownloadController {
         configuration.httpShouldSetCookies = true
         configuration.urlCache = nil
         urlSession = URLSession(configuration: configuration)
+        inApp = ForegroundTransfers(session: urlSession)
         signedIn = SignedInDownloader(log: { (player as? WebViewStore)?.debugLog })
         detailsFetcher = WatchDetailsFetcher(log: { (player as? WebViewStore)?.debugLog })
         load()
@@ -164,6 +177,7 @@ final class DownloadController {
         try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: "downloads-tmp", directoryHint: .isDirectory))
         transfers.listener = self
         transfers.activate()
+        inApp.listener = self
         activeObserver = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification,
                                                                 object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -530,15 +544,61 @@ final class DownloadController {
             update(id) { $0.note = "Starts in \(Int(wait.rounded(.up))) s (YouTube holds the links)" }
         }
         log?.native(.info, Self.source,
-                    "\(id): \(missing.count) range(s) queued in the background (\(doneParts.count) on disk, \(pending.count) running)"
+                    "\(id): \(missing.count) range(s) queued \(inAppVideos.contains(id) ? "inside the app" : "in the background") (\(doneParts.count) on disk, \(pending.count) running)"
                         + (wait > 0 ? ", starting in \(Int(wait.rounded(.up))) s" : ""))
     }
 
     @discardableResult
     private func enqueue(_ part: DownloadJob.Part, job: DownloadJob, notBefore: Date?, resumeData: Data? = nil) -> Bool {
         guard let tag = job.tag(part), let stream = job.stream(part.kind), let url = URL(string: stream.url) else { return false }
-        current[part] = transfers.enqueue(tag, url: url, userAgent: job.userAgent, notBefore: notBefore, resumeData: resumeData)
+        if inAppVideos.contains(part.videoId) {
+            current[part] = inApp.enqueue(tag, url: url, userAgent: job.userAgent, notBefore: notBefore)
+        } else {
+            current[part] = transfers.enqueue(tag, url: url, userAgent: job.userAgent, notBefore: notBefore, resumeData: resumeData)
+        }
         return true
+    }
+
+    /// Cancels one task of either kind (in-app identifiers are negative).
+    private func cancelTask(_ identifier: Int) {
+        if identifier < 0 {
+            inApp.cancel(taskIdentifier: identifier)
+        } else {
+            transfers.cancel(taskIdentifier: identifier)
+        }
+    }
+
+    /// A background range of `id` was refused: is it the link, or only the background session?
+    /// Fetches the start of the same link from the app; downloads in the app when that works,
+    /// asks /player again when it doesn't.
+    private func checkInApp(_ id: String, kind: DownloadJob.Kind, status: Int) {
+        guard let job = items.first(where: { $0.id == id })?.job, let stream = job.stream(kind),
+              let url = URL(string: stream.url) else { return }
+        probing.insert(id)
+        stopTransfers(id)  // the other background ranges would only be refused too
+        busy += 1
+        let family = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?
+            .first(where: { $0.name == "ip" })?.value.map { $0.contains(":") ? "IPv6" : "IPv4" } ?? "no ip"
+        Task { [weak self] in
+            guard let self else { return }
+            let answer = await self.inApp.probe(url, userAgent: job.userAgent)
+            self.probing.remove(id)
+            defer {
+                self.busy -= 1
+                self.settle()
+            }
+            guard self.items.contains(where: { $0.id == id && $0.isActive }) else { return }
+            let answerText = answer.map { "HTTP \($0)" } ?? "no answer"
+            if answer == 206 || answer == 200 {
+                self.log?.native(.warn, Self.source, "\(id): the background download got HTTP \(status) but the same link works from the app (\(answerText); link for \(family)); downloading inside the app")
+                self.inAppVideos.insert(id)
+                self.enqueueMissing(id)
+            } else {
+                self.log?.native(.warn, Self.source, "\(id): the link is refused from the app too (\(answerText); link for \(family))")
+                self.refused[id, default: []].insert(kind)
+                self.replan(id, because: "googlevideo answered HTTP \(status) for the \(kind.rawValue)")
+            }
+        }
     }
 
     /// Cancels every background task of `id` and any planning or assembling.
@@ -552,9 +612,10 @@ final class DownloadController {
 
     private func stopTransfers(_ id: String) {
         for (part, identifier) in current where part.videoId == id {
-            transfers.cancel(taskIdentifier: identifier)
+            cancelTask(identifier)
             current[part] = nil
         }
+        inApp.cancelAll(videoId: id)
         for part in attempts.keys where part.videoId == id { attempts[part] = nil }
         inFlight[id] = nil
         Task { await transfers.cancelAll(videoId: id, keeping: { [weak self] in self.map { Set($0.current.values) } ?? [] }) }
@@ -928,7 +989,7 @@ extension DownloadController: BackgroundTransferListener {
         case .filed:
             attempts[part] = nil
             if !isCurrent, let duplicate = current.removeValue(forKey: part) {
-                transfers.cancel(taskIdentifier: duplicate)
+                cancelTask(duplicate)
                 inFlight[id]?[part] = nil
             }
             let learned = learnLengths(&job)
@@ -958,7 +1019,11 @@ extension DownloadController: BackgroundTransferListener {
                 refreshProgress(id)
             }
         case .refused(let status):
-            guard isCurrent else { return }
+            guard isCurrent, !probing.contains(id) else { return }
+            if taskIdentifier > 0, !inAppVideos.contains(id) {
+                checkInApp(id, kind: part.kind, status: status)
+                return
+            }
             refused[id, default: []].insert(part.kind)
             replan(id, because: "googlevideo answered HTTP \(status) for the \(part.kind.rawValue)")
         case .transient(let reason, let resumeData):

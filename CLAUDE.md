@@ -132,7 +132,7 @@ captures (`tools/capture.mjs`). Signed-in captures from the device contain accou
    | a tap opens in browse instead of the player | `router.js` or `YTCore/Routing` |
    | downloads fail (Debug › Downloads shows the reason) | `YTCore/Download/VideoDownload.swift` `Client` (compare with yt-dlp's `visionos` entry) |
    | age-restricted downloads fail ("challenge solver: …", HTTP 403 after the wait) | `scripts/ejs/*` (update from the next yt-dlp release) or `YTCore/Download/SignedInDownload.swift` |
-   | downloads stop in the background or don't resume after a relaunch | `Media/DownloadController.swift` / `BackgroundTransfers.swift` (logic in `YTCore/Download/DownloadJob.swift`) |
+   | downloads stop in the background or don't resume after a relaunch | `Media/DownloadController.swift` / `BackgroundTransfers.swift` / `ForegroundTransfers.swift` (logic in `YTCore/Download/DownloadJob.swift`) |
    | a downloaded video's comments or description are missing (Debug log `Download … details not saved`) | `YTCore/Download/WatchDetailsParser.swift` (re-capture `js/fixtures/next/`) |
    | a downloaded video won't play or its page looks wrong | `Web/OfflineSchemeHandler.swift`, `scripts/offline/watch.js` |
 5. Check upstream for the same breakage. Look for `m.youtube.com` lines in uBO's

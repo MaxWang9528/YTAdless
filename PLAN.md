@@ -935,6 +935,12 @@ ignores `HTMLMediaElement.volume`, and Web Audio risks breaking background audio
   - The signed-in route's ad hold is the tasks' `earliestBeginDate`.
   - Errors: network errors, 5xx and short replies retry the range. A 403/404/410 re-plans, keeping
     the parts when the itags and sizes match.
+  - In-app fallback (device, 2026-12-15: googlevideo answered 403 to every background range, through
+    fresh `/player` answers, while the same links worked from the app). The first 403 of a
+    background range fetches 1 KiB of that link from the app (`ForegroundTransfers.probe`). If that
+    works, the video's remaining ranges download in the app's own process (`ForegroundTransfers`, 4
+    at a time; in the background only as long as iOS allows, then resumed on return). If it doesn't,
+    the links are bad and it re-plans. Per process: a relaunch tries the background session first.
   - When the last range lands, the parts are joined per stream and muxed with AVFoundation
     passthrough into `Documents/downloads/<title> [<id>].mp4`.
   - `AppDelegate` (`@UIApplicationDelegateAdaptor`, user-approved edit of YTadlessApp.swift, 2026-12-15)

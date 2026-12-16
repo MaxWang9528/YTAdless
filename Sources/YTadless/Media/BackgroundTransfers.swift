@@ -229,8 +229,8 @@ final class BackgroundTransfers: NSObject {
     }
 
     /// Checks a finished range and moves it into its parts folder. Runs inside
-    /// didFinishDownloadingTo, before iOS deletes `location`.
-    fileprivate nonisolated static func file(_ location: URL, tag: DownloadJob.TaskTag, status: Int, contentRange: String?) -> Outcome {
+    /// didFinishDownloadingTo, before iOS deletes `location` (and by ForegroundTransfers).
+    nonisolated static func file(_ location: URL, tag: DownloadJob.TaskTag, status: Int, contentRange: String?) -> Outcome {
         let manager = FileManager.default
         let size = (try? manager.attributesOfItem(atPath: location.path))?[.size] as? Int64 ?? 0
         switch DownloadJob.checkPart(status: status, requested: tag.range, contentRange: contentRange, fileSize: size) {
