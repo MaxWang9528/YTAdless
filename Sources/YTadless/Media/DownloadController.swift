@@ -25,12 +25,13 @@
 //      through earliestBeginDate); a 403/404/410 (expired or refused links) asks /player again
 //      (a re-plan, CONFIG.maxReplans) and keeps the parts on disk when the fresh plan has the same
 //      itags and sizes (DownloadJob.isCompatible).
-//   3b. In-app fallback (2026-12-15): on device googlevideo refused every background range (403)
-//      while the same links worked from the app. So the first 403 of a background range first
-//      fetches 1 KiB of that link from the app (ForegroundTransfers.probe): if that works, the
-//      video's remaining ranges download inside the app (ForegroundTransfers; in the background
-//      only as long as iOS allows, then on return); if not, the links are bad and /player is asked
-//      again as above. Per process: after a relaunch the background session is tried first again.
+//   3b. In-app fallback (2026-12-15): on device googlevideo refused every background range (403).
+//      The first 403 of a background range fetches that same range from the app
+//      (ForegroundTransfers): if it arrives, the video's other ranges download inside the app too
+//      (in the background only as long as iOS allows, then on return); if it's refused as well, the
+//      links are bad and /player is asked again as above. Every re-plan also takes a new visitor
+//      (a refused visitor would otherwise be reused for hours). Per process: after a relaunch the
+//      background session is tried first again.
 //   4. When the last range lands: the parts are concatenated per stream and muxed without
 //      re-encoding (AVFoundation passthrough) into Documents/downloads/<title> [<id>].mp4, under
 //      a UIKit background task; the parts are deleted after the move. If merging fails while the
@@ -120,8 +121,8 @@ final class DownloadController {
     @ObservationIgnored private let inApp: ForegroundTransfers
     /// Videos downloading inside the app (this process).
     @ObservationIgnored private var inAppVideos: Set<String> = []
-    /// Videos whose refused link is being checked from the app.
-    @ObservationIgnored private var probing: Set<String> = []
+    /// Videos whose refused background range is being fetched again from the app (the test).
+    @ObservationIgnored private var trialing: Set<String> = []
     @ObservationIgnored private var cachedVisitor: (value: String, date: Date)?
     @ObservationIgnored private let signedIn: SignedInDownloader
     @ObservationIgnored private let detailsFetcher: WatchDetailsFetcher
@@ -569,35 +570,18 @@ final class DownloadController {
     }
 
     /// A background range of `id` was refused: is it the link, or only the background session?
-    /// Fetches the start of the same link from the app; downloads in the app when that works,
-    /// asks /player again when it doesn't.
-    private func checkInApp(_ id: String, kind: DownloadJob.Kind, status: Int) {
-        guard let job = items.first(where: { $0.id == id })?.job, let stream = job.stream(kind),
-              let url = URL(string: stream.url) else { return }
-        probing.insert(id)
+    /// Fetches the same range from the app; transferCompleted decides from its outcome.
+    private func checkInApp(_ part: DownloadJob.Part, job: DownloadJob, status: Int) {
+        let id = part.videoId
         stopTransfers(id)  // the other background ranges would only be refused too
-        busy += 1
-        let family = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?
+        trialing.insert(id)
+        inAppVideos.insert(id)
+        let family = job.stream(part.kind).flatMap { URLComponents(string: $0.url) }?.queryItems?
             .first(where: { $0.name == "ip" })?.value.map { $0.contains(":") ? "IPv6" : "IPv4" } ?? "no ip"
-        Task { [weak self] in
-            guard let self else { return }
-            let answer = await self.inApp.probe(url, userAgent: job.userAgent)
-            self.probing.remove(id)
-            defer {
-                self.busy -= 1
-                self.settle()
-            }
-            guard self.items.contains(where: { $0.id == id && $0.isActive }) else { return }
-            let answerText = answer.map { "HTTP \($0)" } ?? "no answer"
-            if answer == 206 || answer == 200 {
-                self.log?.native(.warn, Self.source, "\(id): the background download got HTTP \(status) but the same link works from the app (\(answerText); link for \(family)); downloading inside the app")
-                self.inAppVideos.insert(id)
-                self.enqueueMissing(id)
-            } else {
-                self.log?.native(.warn, Self.source, "\(id): the link is refused from the app too (\(answerText); link for \(family))")
-                self.refused[id, default: []].insert(kind)
-                self.replan(id, because: "googlevideo answered HTTP \(status) for the \(kind.rawValue)")
-            }
+        log?.native(.warn, Self.source, "\(id): the background download of \(part) got HTTP \(status); fetching the same range from the app (link for \(family))")
+        guard enqueue(part, job: job, notBefore: nil) else {
+            fail(id, "bad format URL")
+            return
         }
     }
 
@@ -616,6 +600,7 @@ final class DownloadController {
             current[part] = nil
         }
         inApp.cancelAll(videoId: id)
+        trialing.remove(id)
         for part in attempts.keys where part.videoId == id { attempts[part] = nil }
         inFlight[id] = nil
         Task { await transfers.cancelAll(videoId: id, keeping: { [weak self] in self.map { Set($0.current.values) } ?? [] }) }
@@ -642,8 +627,9 @@ final class DownloadController {
             fail(id, "YouTube refused the links (\(reason)), also after \(job.replans) fresh ones")
             return
         }
-        log?.native(.warn, Self.source, "\(id): \(reason); asking YouTube for fresh links (re-plan \(job.replans + 1))")
+        log?.native(.warn, Self.source, "\(id): \(reason); asking YouTube for fresh links (re-plan \(job.replans + 1), new visitor)")
         stopTransfers(id)
+        cachedVisitor = nil  // YouTube may refuse every link it gives this visitor
         runWork(id, "re-plan") { [weak self] in
             await self?.planAndLaunch(id, replan: true)
         }
@@ -1010,6 +996,11 @@ extension DownloadController: BackgroundTransferListener {
                 return
             }
             done[id, default: []].insert(part)
+            if trialing.remove(id) != nil {
+                log?.native(.warn, Self.source, "\(id): \(part) arrived when fetched from the app: googlevideo refuses only the background session; downloading inside the app")
+                enqueueMissing(id)
+                return
+            }
             if job.isComplete(done: done[id] ?? []) {
                 refreshProgress(id, force: true)
                 assemble(id)
@@ -1019,10 +1010,14 @@ extension DownloadController: BackgroundTransferListener {
                 refreshProgress(id)
             }
         case .refused(let status):
-            guard isCurrent, !probing.contains(id) else { return }
+            guard isCurrent else { return }
             if taskIdentifier > 0, !inAppVideos.contains(id) {
-                checkInApp(id, kind: part.kind, status: status)
+                checkInApp(part, job: job, status: status)
                 return
+            }
+            if trialing.remove(id) != nil {
+                log?.native(.warn, Self.source, "\(id): \(part) is refused from the app too (HTTP \(status)): the links are bad")
+                inAppVideos.remove(id)
             }
             refused[id, default: []].insert(part.kind)
             replan(id, because: "googlevideo answered HTTP \(status) for the \(part.kind.rawValue)")

@@ -4,7 +4,8 @@
 // background session (BackgroundTransfers) gets refused (HTTP 403) while the same links work from
 // the app. Seen on device 2026-12-15: every background range of every video answered 403 within
 // milliseconds, through 4 fresh /player answers each, while the previous in-app downloader worked.
-// DownloadController checks a refused link from here (`probe`) before it asks /player again.
+// DownloadController fetches a refused background range again from here before it asks /player
+// again; only if that one arrives does the rest of the video come here.
 //
 // Same contract as BackgroundTransfers: ranges are files in downloads-parts/<id>/ (filed by
 // BackgroundTransfers.file) and outcomes go to the same BackgroundTransferListener, with negative
@@ -23,8 +24,6 @@ final class ForegroundTransfers {
     private enum CONFIG {
         /// Ranges at once (googlevideo throttles many parallel connections).
         static let concurrent = 4
-        /// The probe asks for this many bytes from the start of the stream.
-        static let probeBytes: Int64 = 1024
     }
 
     weak var listener: BackgroundTransferListener?
@@ -52,7 +51,15 @@ final class ForegroundTransfers {
         let center = NotificationCenter.default
         observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil,
                                             queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.backgroundEntries += 1 }
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.backgroundEntries += 1
+                // A fresh background task per trip: the last one may have run out of time.
+                if !self.running.isEmpty {
+                    self.backgroundTask?.end()
+                    self.backgroundTask = BackgroundTask(name: "YTadless in-app download")
+                }
+            }
         })
         observers.append(center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil,
                                             queue: .main) { [weak self] _ in
@@ -61,15 +68,6 @@ final class ForegroundTransfers {
                 self?.pump()
             }
         })
-    }
-
-    /// HTTP status of a small range of `url` fetched from the app (nil: no answer).
-    func probe(_ url: URL, userAgent: String) async -> Int? {
-        var request = URLRequest(url: url)
-        request.setValue("bytes=0-\(CONFIG.probeBytes - 1)", forHTTPHeaderField: "Range")
-        request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
-        guard let (_, response) = try? await session.data(for: request) else { return nil }
-        return (response as? HTTPURLResponse)?.statusCode
     }
 
     /// Queues one range. Returns its (negative) task identifier.
