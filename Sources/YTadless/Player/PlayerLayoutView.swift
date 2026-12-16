@@ -129,7 +129,10 @@ struct PlayerLayoutView: View {
             onGesture: { gesture in perform(gesture, in: viewport) },
             onPlayPause: togglePlayback,
             onPiP: startPiP,
-            sleepTimer: AppServices.shared.media.sleepTimer
+            sleepTimer: AppServices.shared.media.sleepTimer,
+            queue: AppServices.shared.media.queue,
+            downloads: AppServices.shared.media.downloads,
+            isPlayingDownloaded: store.isPlayingDownloaded
         )
         switch layout.chrome {
         case .none:

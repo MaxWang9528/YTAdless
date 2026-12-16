@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "videoId": "0e3GPea1Tyg",
+  "title": "A sample video title that is long enough to wrap onto a second line",
+  "viewCountText": "1,234,567 views",
+  "shortViewCountText": "1.2M views",
+  "dateText": "Nov 24, 2021",
+  "relativeDateText": "5 years ago",
+  "likeCountText": "20K",
+  "lengthSeconds": 1543,
+  "thumbnailURL": "https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg",
+  "channel": {
+    "name": "Sample Channel",
+    "channelId": "UCaaaaaaaaaaaaaaaaaaaaaa",
+    "path": "/@SampleChannel",
+    "avatarURL": "https://yt3.ggpht.com/sample-channel=s88-c-k-c0x00ffffff-no-rj",
+    "subscriberCountText": "1.5M subscribers",
+    "isVerified": true
+  },
+  "description": {
+    "text": "First line of the description.\n\n0:00 Intro\n1:05 The middle part\n\nMore at https://example.com/page and <b>not markup</b>.",
+    "links": [
+      { "start": 32, "length": 4, "seconds": 0 },
+      { "start": 43, "length": 4, "seconds": 65 },
+      { "start": 73, "length": 24, "url": "https://example.com/page" }
+    ]
+  },
+  "commentCountText": "4.1K",
+  "comments": [
+    {
+      "id": "UgxPinnedSample",
+      "author": "@SampleChannel",
+      "authorChannelId": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "authorAvatarURL": "https://yt3.ggpht.com/sample-channel=s88-c-k-c0x00ffffff-no-rj",
+      "isVerified": true,
+      "isCreator": true,
+      "pinnedText": "Pinned by @SampleChannel",
+      "text": "Thanks for watching! Skip to 1:05 for the good part.",
+      "links": [{ "start": 29, "length": 4, "seconds": 65 }],
+      "publishedTime": "5 years ago",
+      "likeCountText": "1.1K",
+      "replyCountText": "12",
+      "replies": [
+        {
+          "id": "UgxPinnedSample.reply1",
+          "author": "@viewer-one",
+          "authorAvatarURL": "https://yt3.ggpht.com/viewer-one=s88-c-k-c0x00ffffff-no-rj",
+          "isVerified": false,
+          "isCreator": false,
+          "heartText": "❤ by @SampleChannel",
+          "text": "@SampleChannel great video",
+          "links": [],
+          "publishedTime": "5 years ago",
+          "likeCountText": "34",
+          "replies": []
+        },
+        {
+          "id": "UgxPinnedSample.reply2",
+          "author": "@viewer-two",
+          "isVerified": false,
+          "isCreator": false,
+          "text": "Second reply, with no avatar saved and no likes.",
+          "links": [],
+          "publishedTime": "4 years ago",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "UgxSecondSample",
+      "author": "@viewer-three",
+      "authorAvatarURL": "https://yt3.ggpht.com/viewer-three=s88-c-k-c0x00ffffff-no-rj",
+      "isVerified": false,
+      "isCreator": false,
+      "text": "A top-level comment with\ntwo lines and <script>alert(1)</script> as plain text.",
+      "links": [],
+      "publishedTime": "3 years ago (edited)",
+      "likeCountText": "",
+      "replies": []
+    }
+  ],
+  "images": {
+    "https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg": "thumbnail.jpg",
+    "https://yt3.ggpht.com/sample-channel=s88-c-k-c0x00ffffff-no-rj": "a1b2c3d4.jpg",
+    "https://yt3.ggpht.com/viewer-one=s88-c-k-c0x00ffffff-no-rj": "e5f6a7b8.jpg"
+  },
+  "savedAt": "2026-12-15T10:00:00Z"
+}

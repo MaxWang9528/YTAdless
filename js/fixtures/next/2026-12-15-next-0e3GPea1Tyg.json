@@ -1,0 +1,465 @@
+{
+ "contents": {
+  "twoColumnWatchNextResults": {
+   "results": {
+    "results": {
+     "contents": [
+      {
+       "videoPrimaryInfoRenderer": {
+        "title": {
+         "runs": [
+          {
+           "text": "$456,000 Squid Game In Real Life!"
+          }
+         ]
+        },
+        "viewCount": {
+         "videoViewCountRenderer": {
+          "viewCount": {
+           "simpleText": "995,726,984 views"
+          },
+          "shortViewCount": {
+           "simpleText": "995M views"
+          },
+          "originalViewCount": "0"
+         }
+        },
+        "videoActions": {
+         "menuRenderer": {
+          "topLevelButtons": [
+           {
+            "segmentedLikeDislikeButtonViewModel": {
+             "likeButtonViewModel": {
+              "likeButtonViewModel": {
+               "toggleButtonViewModel": {
+                "toggleButtonViewModel": {
+                 "defaultButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "LIKE",
+                   "title": "20M",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "modalEndpoint": {
+                         "modal": {
+                          "modalWithTitleAndButtonRenderer": {
+                           "title": {
+                            "simpleText": "Like this video?"
+                           },
+                           "content": {
+                            "simpleText": "Sign in to make your opinion count."
+                           },
+                           "button": {
+                            "buttonRenderer": {
+                             "style": "STYLE_MONO_FILLED",
+                             "size": "SIZE_DEFAULT",
+                             "isDisabled": false,
+                             "text": {
+                              "simpleText": "Sign in"
+                             },
+                             "navigationEndpoint": {
+                              "signInEndpoint": {
+                               "nextEndpoint": {
+                                "likeEndpoint": {
+                                 "status": "LIKE",
+                                 "target": {
+                                  "videoId": "0e3GPea1Tyg"
+                                 },
+                                 "likeParams": "Cg0KCzBlM0dQZWExVHlnIAAyCwiYiofZBhDgi40r"
+                                }
+                               },
+                               "idamTag": "66426"
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "accessibilityText": "like this video along with 20,238,617 other people",
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TONAL",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+                   "accessibilityId": "id.video.like.button",
+                   "tooltip": "I like this"
+                  }
+                 },
+                 "toggledButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "LIKE",
+                   "title": "20M",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "likeEndpoint": {
+                         "status": "INDIFFERENT",
+                         "target": {
+                          "videoId": "0e3GPea1Tyg"
+                         },
+                         "removeLikeParams": "Cg0KCzBlM0dQZWExVHlnGAAqCwiYiofZBhDoqo4r"
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "accessibilityText": "like this video along with 20,238,617 other people",
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TONAL",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+                   "accessibilityId": "id.video.like.button",
+                   "tooltip": "Unlike"
+                  }
+                 },
+                 "identifier": "watch-like",
+                 "isTogglingDisabled": true
+                }
+               },
+               "likeStatusEntityKey": "EgswZTNHUGVhMVR5ZyA-KAE%3D",
+               "likeStatusEntity": {
+                "key": "EgswZTNHUGVhMVR5ZyA-KAE%3D",
+                "likeStatus": "INDIFFERENT"
+               }
+              }
+             },
+             "iconType": "LIKE_ICON_TYPE_UNKNOWN",
+             "likeCountEntity": {
+              "key": "unset_like_count_entity_key"
+             },
+             "dynamicLikeCountUpdateData": {
+              "updateStatusKey": "like_count_update_status_key",
+              "placeholderLikeCountValuesKey": "like_count_placeholder_values_key",
+              "updateDelayLoopId": "like_count_update_delay_loop_id",
+              "updateDelaySec": 5
+             },
+             "teasersOrderEntityKey": "EgswZTNHUGVhMVR5ZyD8AygB"
+            }
+           }
+          ]
+         }
+        },
+        "dateText": {
+         "simpleText": "Nov 24, 2021"
+        },
+        "relativeDateText": {
+         "simpleText": "5 years ago"
+        }
+       }
+      },
+      {
+       "videoSecondaryInfoRenderer": {
+        "owner": {
+         "videoOwnerRenderer": {
+          "thumbnail": {
+           "thumbnails": [
+            {
+             "url": "https://yt3.ggpht.com/nxYrc_1_2f77DoBadyxMTmv7ZpRZapHR5jbuYe7PlPd5cIRJxtNNEYyOC0ZsxaDyJJzXrnJiuDE=s48-c-k-c0x00ffffff-no-rj",
+             "width": 48,
+             "height": 48
+            },
+            {
+             "url": "https://yt3.ggpht.com/nxYrc_1_2f77DoBadyxMTmv7ZpRZapHR5jbuYe7PlPd5cIRJxtNNEYyOC0ZsxaDyJJzXrnJiuDE=s88-c-k-c0x00ffffff-no-rj",
+             "width": 88,
+             "height": 88
+            },
+            {
+             "url": "https://yt3.ggpht.com/nxYrc_1_2f77DoBadyxMTmv7ZpRZapHR5jbuYe7PlPd5cIRJxtNNEYyOC0ZsxaDyJJzXrnJiuDE=s176-c-k-c0x00ffffff-no-rj",
+             "width": 176,
+             "height": 176
+            }
+           ]
+          },
+          "title": {
+           "runs": [
+            {
+             "text": "MrBeast",
+             "navigationEndpoint": {
+              "browseEndpoint": {
+               "browseId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+               "canonicalBaseUrl": "/@MrBeast"
+              }
+             }
+            }
+           ]
+          },
+          "navigationEndpoint": {
+           "browseEndpoint": {
+            "browseId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+            "canonicalBaseUrl": "/@MrBeast"
+           }
+          },
+          "subscriberCountText": {
+           "simpleText": "531M subscribers"
+          },
+          "badges": [
+           {
+            "metadataBadgeRenderer": {
+             "icon": {
+              "iconType": "CHECK_CIRCLE_THICK"
+             },
+             "style": "BADGE_STYLE_TYPE_VERIFIED",
+             "tooltip": "Verified"
+            }
+           }
+          ]
+         }
+        },
+        "defaultExpanded": false,
+        "descriptionCollapsedLines": 3,
+        "attributedDescription": {
+         "content": "MAKE SURE YOU WATCH UNTIL GLASS BRIDGE IT'S INSANE!\n\nWatch Beast Games now on Prime Video!!! https://www.beastgames.com\n\nThank you GoPro for supplying us with cameras to get some of these shots. You can get them here: https://prf.hn/l/6bNbQB3\n\nShoutout to SOKRISPYMEDIA for helping with visuals!\n\nSUB TO ALL CHANNELS\n   / @mrbeast  \n   / @mrbeast2   \n   / @mrbeastgaming   \n   / @beastreacts   \n   / @beastphilanthropy   \n   / @beastanimations   \n\nNew Merch - https://mrbeast.store/\nCheck out Viewstats! - https://www.viewstats.com/\n\nFor any questions or inquiries regarding this video, please reach out to chucky@mrbeastbusiness.com\n\nMusic Provided by https://www.extrememusic.com/\n----------------------------------------------------------------\nfollow all of these or i will kick you\n• Facebook -   / mrbeast  \n• Twitter -   / mrbeast  \n•  Instagram -   / mrbeast  \n•  Im Hiring! - https://www.mrbeastjobs.com/\n--------------------------------------------------------------------",
+         "commandRuns": [
+          {
+           "startIndex": 93,
+           "length": 26,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hanRlN25xWjR0cDRHMFY0N1FDNzdoLXxBTnNnTVlUZ1hZWXA3TU4tTER3VnMybFRHb2c3SUNFdXNrWUZLVE5fZVdrSTdEMm1HaTdOQ3drYWtVOHFwcmlpamlHa1hpZWI5SUZLTzNJWlVmVkt5Wk9CWlhIa2ZWSWRNeUZS&q=https%3A%2F%2Fwww.beastgames.com%2F&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 218,
+           "length": 24,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haTdaN25VcXFsTG5KV2dMTTI1R2p5OXxBTnNnTVlTbEEzeG92RTc2a2NyNDd3SENKRWU0YW5wZ1V2RDdrN0VtbXAtZ2x4bUxSVl9tRU85QUFtNzJDekRJTzFVWTNwbXpOOTNsR3JSX2hVVkxQVUhLOHZleGNPQ1ZGVHdT&q=https%3A%2F%2Fprf.hn%2Fl%2F6bNbQB3&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 317,
+           "length": 15,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+              "canonicalBaseUrl": "/channel/UCX6OQ3DkcsbYNE6H8uQQuVA"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 333,
+           "length": 16,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UC4-79UOlP48-QNGgCko5p2g",
+              "canonicalBaseUrl": "/channel/UC4-79UOlP48-QNGgCko5p2g"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 351,
+           "length": 21,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCIPPMRA040LQr5QPyJEbmXA",
+              "canonicalBaseUrl": "/channel/UCIPPMRA040LQr5QPyJEbmXA"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 374,
+           "length": 19,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCUaT_39o1x6qWjz7K2pWcgw",
+              "canonicalBaseUrl": "/channel/UCUaT_39o1x6qWjz7K2pWcgw"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 395,
+           "length": 25,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCAiLfjNXkNv24uhpzUgPa6A",
+              "canonicalBaseUrl": "/channel/UCAiLfjNXkNv24uhpzUgPa6A"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 422,
+           "length": 23,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCZzvDDvaYti8Dd8bLEiSoyQ",
+              "canonicalBaseUrl": "/channel/UCZzvDDvaYti8Dd8bLEiSoyQ"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 460,
+           "length": 22,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2ZZQUxEQ0s3ZWphS3NFWnlIQWVJd3xBTnNnTVlTLUdzVE0ybnJ1eDd0VkZvNlR3YmxVWTE1TkdCaHdfMm1kdGVMSlh5eXhOakxycHRNcjBnRWxOMFlEQWlRRllEaFQxdENCWldZYnhEWWtGdlpxZzVqd3dsUG9hTVpx&q=https%3A%2F%2Fmrbeast.store%2F&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 506,
+           "length": 26,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hakp5N3NKbFJKcGM2OFo3MVpxZnc0d3xBTnNnTVlTLVNUcEFlM0liOUd0bkJFMjFwSXg5NTFINEZVMTZ2QlhYbXhKZ0FVeVVfTzhTeElKVHNNLXpBYXBWT1lBSTJMbXNQcWFRYzFMMEVGMlBsbjZhSEpyQ0M4R1pkOV9B&q=https%3A%2F%2Fwww.viewstats.com%2F&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 653,
+           "length": 29,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haHh6TjhXV2dCWVlfbjE0S0hRS004VHxBTnNnTVlTSDBRX3QwaGRKR29aNFVGRWgtWTZrX3NIaFU5VHpXWUROT2NpLUNKSzRxb1J2Vmt0dVNQdG1FUWJwaGxvN1BJVU1tYld3ZTEtckpGa2c4dVNFTjZxLXo5OVdzV19S&q=https%3A%2F%2Fwww.extrememusic.com%2F&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 800,
+           "length": 13,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2JUSlAwVncyZ1NRZmZ1OFhkbGlJUnxBTnNnTVlUdkhIZ2V2ZjdadWtWVTVnd2RCY2RNS2JMcnFDM3B2NG10OURBQzhNbldFNGNMWUVSMGhkd0s1aG1aRS1mVXJ4SXVWcXFmMmpLUDh3eDBaTVZNRGRSZTdWclJUVjRs&q=https%3A%2F%2Fwww.facebook.com%2FMrBeast%2F&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 826,
+           "length": 13,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hanU1VmZmVEFRZzFCLTE4cGljUDRRNHxBTnNnTVlRWnl4ODQ3RG1oVlYzalFYazlVdDdpdFNsMjhKTzVlSU5FYjZ1cUozMll5ZVBtMFVybm1PekdNQ1puTEwxNTlSVjdLVktrcEhrWlRvOVRoQ19HRXJwLTJuUllOV0FR&q=https%3A%2F%2Ftwitter.com%2FMrBeast&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 855,
+           "length": 13,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hal9BelB5aFp0UjVzQ2lBdFFjc09xSnxBTnNnTVlTU0RSQlQtYi1rTlNlV0cyQl9RbTFib3BaejhYYmxVNVlRMjFLSklnbDBxSjI2cFRhVE1Pc2w0QVN0ZzBMNkJoeWhhUDZSVGc0NDhSdUx4eS1kb1MwWGpPMFFKQWsy&q=https%3A%2F%2Fwww.instagram.com%2Fmrbeast&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 885,
+           "length": 28,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hanRXTW9MVFNBVWxfcmhmUVh4dDIzQ3xBTnNnTVlRRE0xSHpBeWtlR1VjQ1VlWGdzemVSVk1QTllLRGlGTTYzNnJ6Q3RSS3J2VDdvRDNBU0MyMFlDWEVmOWhJTGY3c0M4SjdvLUVzUHNoeGVsUVhMY2ZFSUxHN2R5TlVm&q=https%3A%2F%2Fwww.mrbeastjobs.com%2F&v=0e3GPea1Tyg",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "compositeVideoPrimaryInfoRenderer": {}
+      },
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "continuationItemRenderer": {
+           "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+           "continuationEndpoint": {
+            "continuationCommand": {
+             "token": "Eg0SCzBlM0dQZWExVHlnGAYyJSIRIgswZTNHUGVhMVR5ZzAAeAJCEGNvbW1lbnRzLXNlY3Rpb24%3D",
+             "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+            }
+           }
+          }
+         }
+        ],
+        "header": {
+         "commentsHeaderRenderer": {
+          "countText": {
+           "runs": [
+            {
+             "text": "Comments"
+            }
+           ]
+          },
+          "screenReaderOnly": true
+         }
+        },
+        "sectionIdentifier": "comment-item-section",
+        "targetId": "comments-section"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

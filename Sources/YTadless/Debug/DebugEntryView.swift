@@ -2,7 +2,7 @@
 //
 // RootView overlays this view over the whole screen, above the player. It draws nothing that
 // takes touches, so they pass through to the webviews. It opens the Debug panel as a sheet when
-// `ytadlessOpenDebug` is posted: by the 🐞 button topbar.js adds to YouTube's top bar
+// `ytadlessOpenDebug` is posted: by the ladybug button topbar.js adds to YouTube's top bar
 // (topbarAction{debug}, WebViewStore), or by the ladybug in the expanded player's header
 // (PlayerChrome). It also hosts PasteLinkToast (Web/), since RootView (P0) is frozen, and
 // applies the settings that live outside any view (appearance, keep screen awake).
@@ -48,6 +48,6 @@ struct DebugEntryView: View {
 }
 
 extension Notification.Name {
-    /// Opens the Debug panel (DebugEntryView): the top bar's 🐞 or the player header's ladybug.
+    /// Opens the Debug panel (DebugEntryView): the ladybug in the top bar or in the player header.
     static let ytadlessOpenDebug = Notification.Name("ytadless.openDebug")
 }

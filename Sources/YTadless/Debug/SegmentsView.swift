@@ -1,6 +1,7 @@
 // SegmentsView — owner: Module B (PLAN.md §6.2 Debug tooling; data from Module D, §6.5).
 //
-// The Segments tab of the Debug panel: for the video in the player, the SponsorBlock segments
+// The Segments sections of the Debug panel's Info tab (inside its List, so the body is sections,
+// not a List): for the video in the player, the SponsorBlock segments
 // and on-device guesses last sent to sponsorblock.js (SegmentBoard) with their timestamps, and
 // below them the skip history from the log (sponsorblock.js "skipped …", "undo …",
 // "suggestion …" lines). Tapping a segment seeks the player to its start.
@@ -25,8 +26,8 @@ struct SegmentsView: View {
     private var position: Double { session.playback.snapshot.position }
 
     var body: some View {
-        List {
-            Section {
+        Group {
+            Section("Segments") {
                 if let meta = session.playback.meta {
                     LabeledContent("Video", value: meta.title.isEmpty ? meta.videoId : meta.title)
                     if let length = meta.lengthSeconds {

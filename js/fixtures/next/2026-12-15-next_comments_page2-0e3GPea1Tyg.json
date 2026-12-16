@@ -1,0 +1,2369 @@
+{
+ "onResponseReceivedEndpoints": [
+  {
+   "appendContinuationItemsAction": {
+    "continuationItems": [
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd5VFpEOE9HTl9jYUY2azlQaDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "71 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "71 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgyTZD8OGN_caF6k9Ph4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgyTZD8OGN_caF6k9Ph4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd6LWNxX19CbXhfNk9VRWFzSjRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "8 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "8 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-Ugz-cq__Bmx_6OUEasJ4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZyAsKAE%3D",
+         "commentId": "Ugz-cq__Bmx_6OUEasJ4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd3TjlwVG5UTGRJNjJ1TkVXWjRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "8 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "8 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgwN9pTnTLdI62uNEWZ4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgwN9pTnTLdI62uNEWZ4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3ptM2JFdERPM2hSLVNqMXpSNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3ptM2JFdERPM2hSLVNqMXpSNEFhQUJBZyAsKAE%3D",
+         "commentId": "Ugzm3bEtDO3hR-Sj1zR4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd3cXBSTVdwemNYcmdoYlVuZDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "18 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "18 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgwqpRMWpzcXrghbUnd4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgwqpRMWpzcXrghbUnd4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd3WTJ5bndqM0dONGJybE1ONTRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "13 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "13 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgwY2ynwj3GN4brlMN54AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZyAsKAE%3D",
+         "commentId": "UgwY2ynwj3GN4brlMN54AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd3RTJDUHZOdzBXdXFSSW1iQjRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "14 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "14 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgwE2CPvNw0WuqRImbB4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgwE2CPvNw0WuqRImbB4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd3ejFBYlVlWGNyUzh0WmstQjRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "1 reply"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "1 reply"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-Ugwz1AbUeXcrS8tZk-B4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZyAsKAE%3D",
+         "commentId": "Ugwz1AbUeXcrS8tZk-B4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd6bW16UDhEazV6M1QwMFVyTjRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "14 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "14 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgzmmzP8Dk5z3T00UrN4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZyAsKAE%3D",
+         "commentId": "UgzmmzP8Dk5z3T00UrN4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd5eF9fZFdOcGRtX1lQbjVhdDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "14 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "14 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-Ugyx__dWNpdm_YPn5at4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZyAsKAE%3D",
+         "commentId": "Ugyx__dWNpdm_YPn5at4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd4YkVXbkxNOWUyeUxpWTI1ZDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "13 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "13 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgxbEWnLM9e2yLiY25d4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgxbEWnLM9e2yLiY25d4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd4TlY4eFNhTXVwa2V4ejRjWjRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "3 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "3 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgxNV8xSaMupkexz4cZ4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgxNV8xSaMupkexz4cZ4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd6OUNkQnlOdGJlQktOSlBrdDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "5 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "5 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-Ugz9CdByNtbeBKNJPkt4AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZyAsKAE%3D",
+         "commentId": "Ugz9CdByNtbeBKNJPkt4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd4T245M050Q1Yza0xNX1ZEMTRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "1 reply"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "1 reply"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgxOn93NtCV3kLM_VD14AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgxOn93NtCV3kLM_VD14AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd5R09wZ3BaaVZSUnRUT3FaMTRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "7 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "7 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgyGOpgpZiVRRtTOqZ14AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZyAsKAE%3D",
+         "commentId": "UgyGOpgpZiVRRtTOqZ14AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3g1VlVReUFCZDhBajhrNlpSNEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3g1VlVReUFCZDhBajhrNlpSNEFhQUJBZyAsKAE%3D",
+         "commentId": "Ugx5VUQyABd8Aj8k6ZR4AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd5cEgxdmNJaXMwOXlIOVA1NTRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "6 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "6 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgypH1vcIis09yH9P554AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZyAsKAE%3D",
+         "commentId": "UgypH1vcIis09yH9P554AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd6amk0TDRvMnVybEotc2QyOTRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "9 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "9 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-Ugzji4L4o2urlJ-sd294AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZyAsKAE%3D",
+         "commentId": "Ugzji4L4o2urlJ-sd294AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "replies": {
+        "commentRepliesRenderer": {
+         "contents": [
+          {
+           "continuationItemRenderer": {
+            "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+            "continuationEndpoint": {
+             "continuationCommand": {
+              "token": "Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd3RENYV3lRQkhYWnRRRmdLNTRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZw%3D%3D",
+              "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+             }
+            }
+           }
+          }
+         ],
+         "viewReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "19 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "EXPAND"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "hideReplies": {
+          "buttonRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "19 replies"
+             }
+            ]
+           },
+           "icon": {
+            "iconType": "COLLAPSE"
+           },
+           "iconPosition": "BUTTON_ICON_POSITION_TYPE_LEFT_OF_TEXT"
+          }
+         },
+         "targetId": "comment-replies-item-UgwDCXWyQBHXZtQFgK54AaABAg"
+        }
+       },
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZyAsKAE%3D",
+         "commentId": "UgwDCXWyQBHXZtQFgK54AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "commentThreadRenderer": {
+       "renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+       "isModeratedElqComment": false,
+       "commentViewModel": {
+        "commentViewModel": {
+         "commentKey": "EhpVZ3dyb3JrandtSFdNQWN3Vms1NEFhQUJBZyAoKAE%3D",
+         "sharedKey": "EgAgKygB",
+         "toolbarStateKey": "EhpVZ3dyb3JrandtSFdNQWN3Vms1NEFhQUJBZyAsKAE%3D",
+         "commentId": "UgwrorkjwmHWMAcwVk54AaABAg",
+         "inlineRepliesKey": "empty_inline_replies"
+        }
+       }
+      }
+     },
+     {
+      "continuationItemRenderer": {
+       "trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN",
+       "continuationEndpoint": {
+        "continuationCommand": {
+         "token": "Eg0SCzBlM0dQZWExVHlnGAYynAQK8gNnZXRfcmFua2VkX3N0cmVhbXMtLUNvd0NDSUFFRlJlMzBUZ2FnUUlLX0FFSTJGOFFnQVFZQnlMeEFWTUFHZWNkalNKMjNxUGxpbWtKT2ZCZUJZclFVRUZ4ckdsVklFYUl1N0xOc0dLMThwN1hHV0FHSTh5VFpRazNHY2pKeDB0MkFfT2lrWWIxNkcyaEstQ3NTZTdFSzBmSXh2LU53Z3MtYTNOZjdjUm1JMlBESzF3X0RKWDB3aWFXUGk2T0tiRGJiaHJRM3ZYSksyQW5RNGVKal9IM3RCVjRzWGEzZ29tZ3AyMWJyTjNKbVJ3dWhuOWVxV1pnTGNGS2ppUkRxQ1hSU21tOGhkNXkyMC14Zzkwc2RDaEc0UGJ3N3ZLbXdqeU1MVmlMMG9XMTdNQlp0YUotWXpZa2J5WXdCV1NNQ3lUSmMtMUdveWlIcUtKREgzNjRja29nS2s2Q0wwUWdEcVlnX2ktQkI1Z2JtaXAxbUxBMFR3Z29FM21fUlBnUUtCSUZDSjhnR0FBU0J3aUVJQkFlR0FFU0JRaUlJQmdBRWdjSWh5QVFBUmdBRWdVSWlTQVlBQklGQ01BZ0dBQVNCUWlHSUJnQUVnVUlxQ0FZQUJJSENJVWdFQW9ZQVJJRkNNTWdHQUFTQlFpN0lCZ0FVQUJZQVEiESILMGUzR1BlYTFUeWcwAHgBKChCEGNvbW1lbnRzLXNlY3Rpb24%3D",
+         "request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT"
+        }
+       }
+      }
+     }
+    ],
+    "targetId": "comments-section"
+   }
+  }
+ ],
+ "frameworkUpdates": {
+  "entityBatchUpdate": {
+   "mutations": [
+    {
+     "entityKey": "EhpVZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgyTZD8OGN_caF6k9Ph4AaABAg",
+        "content": {
+         "content": "Happy birthday, Chandler!"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@Padaw8n",
+        "toolbarStateKey": "EhpVZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UC45q5acRBtoFH2hK2-0JrIg",
+        "displayName": "@Padaw8n",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/sVWNq5Krb6IRpesc9287S9Px5o_p1fieJaE2cdIPK5xVaCFNToezKdpZXwmLlKHpsJ66fYoi=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": true,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UC45q5acRBtoFH2hK2-0JrIg",
+           "canonicalBaseUrl": "/@Padaw8n"
+          }
+         }
+        },
+        "innerBadgeA11y": "@Padaw8n, verified user",
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "5.4K",
+        "likeCountNotliked": "5.4K",
+        "replyCount": "71",
+        "likeButtonA11y": "Like this comment along with 5.4K other people",
+        "likeCountA11y": "5.4K likes",
+        "replyCountA11y": "71 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3lUWkQ4T0dOX2NhRjZrOVBoNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "Ugz-cq__Bmx_6OUEasJ4AaABAg",
+        "content": {
+         "content": "The views this has received in such a short time is INSANE lol.  Hats off to you and the set designers, you all did an amazing job pulling this off."
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@alextheartist3754",
+        "toolbarStateKey": "EhpVZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCR0lt9cdvwjdzP4XJs-FbCg",
+        "displayName": "@alextheartist3754",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_mmfF7tKSiwdMt8_2wEYQyaCf0qpoMIXAnEx1eLLAco2A=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCR0lt9cdvwjdzP4XJs-FbCg",
+           "canonicalBaseUrl": "/@alextheartist3754"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "952",
+        "likeCountNotliked": "951",
+        "replyCount": "8",
+        "likeButtonA11y": "Like this comment along with 951 other people",
+        "likeCountA11y": "951 likes",
+        "replyCountA11y": "8 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3otY3FfX0JteF82T1VFYXNKNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgwN9pTnTLdI62uNEWZ4AaABAg",
+        "content": {
+         "content": "I never comment before watching, but for this I am making an exception. Mr Beast has the throne"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@SebOnGolf",
+        "toolbarStateKey": "EhpVZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UC81i0FVX4HjYZdyxSHHainw",
+        "displayName": "@SebOnGolf",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_kr3Tuhg-eesgEXu5wZXrRDAK6wAogK1_xWtL3D5SsRsCo=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": true,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UC81i0FVX4HjYZdyxSHHainw",
+           "canonicalBaseUrl": "/@SebOnGolf"
+          }
+         }
+        },
+        "innerBadgeA11y": "@SebOnGolf, verified user",
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "446",
+        "likeCountNotliked": "445",
+        "replyCount": "8",
+        "likeButtonA11y": "Like this comment along with 445 other people",
+        "likeCountA11y": "445 likes",
+        "replyCountA11y": "8 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3dOOXBUblRMZEk2MnVORVdaNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3ptM2JFdERPM2hSLVNqMXpSNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3ptM2JFdERPM2hSLVNqMXpSNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "Ugzm3bEtDO3hR-Sj1zR4AaABAg",
+        "content": {
+         "content": "We are 5 million views away from 1 Billion!"
+        },
+        "publishedTime": "1 day ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@Ripjawstatz",
+        "toolbarStateKey": "EhpVZ3ptM2JFdERPM2hSLVNqMXpSNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCLByvO6OrhGcJOi8XpGaotg",
+        "displayName": "@Ripjawstatz",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/scZw3fpA16ntAqaqW6NWRR6uqOUzJPD9Nq4jzQHfP7qEVZY9sz9JBqIFhFlJOSzBFMYyd6VjZQ=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCLByvO6OrhGcJOi8XpGaotg",
+           "canonicalBaseUrl": "/@Ripjawstatz"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "9",
+        "likeCountNotliked": "8",
+        "replyCount": "",
+        "likeButtonA11y": "Like this comment along with 8 other people",
+        "likeCountA11y": "8 likes",
+        "replyCountA11y": "0 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3ptM2JFdERPM2hSLVNqMXpSNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3ptM2JFdERPM2hSLVNqMXpSNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgwqpRMWpzcXrghbUnd4AaABAg",
+        "content": {
+         "content": "Just realized. Junko Takeuchi, the Japanese voice of Naruto voices Mr. Beast in the Japanese dub. Way to go Jimmy. Great hire"
+        },
+        "publishedTime": "3 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@boobytulla4111",
+        "toolbarStateKey": "EhpVZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UC2pqUbievuugBqd7UD5MQGw",
+        "displayName": "@boobytulla4111",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_mwkkO65dd37X6kB3qkV2R11hUgTnguf7aRSwaEcg0yvg=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UC2pqUbievuugBqd7UD5MQGw",
+           "canonicalBaseUrl": "/@boobytulla4111"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "3.2K",
+        "likeCountNotliked": "3.2K",
+        "replyCount": "18",
+        "likeButtonA11y": "Like this comment along with 3.2K other people",
+        "likeCountA11y": "3.2K likes",
+        "replyCountA11y": "18 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3dxcFJNV3B6Y1hyZ2hiVW5kNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgwY2ynwj3GN4brlMN54AaABAg",
+        "content": {
+         "content": "The fact that he got this done in real life is amazing 🔥🔥🔥"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@outdoorinfluencer",
+        "toolbarStateKey": "EhpVZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCZlLTV7aQqWae2NdvV36sdQ",
+        "displayName": "@outdoorinfluencer",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_l2qBlRUgTV3KroTwMkzCtOPblYh17z-dp30h1RHHKePNE=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": true,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCZlLTV7aQqWae2NdvV36sdQ",
+           "canonicalBaseUrl": "/@outdoorinfluencer"
+          }
+         }
+        },
+        "innerBadgeA11y": "@outdoorinfluencer, verified user",
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "1.9K",
+        "likeCountNotliked": "1.8K",
+        "replyCount": "13",
+        "likeButtonA11y": "Like this comment along with 1.8K other people",
+        "likeCountA11y": "1.8K likes",
+        "replyCountA11y": "13 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3dZMnlud2ozR040YnJsTU41NEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgwE2CPvNw0WuqRImbB4AaABAg",
+        "content": {
+         "content": "MrBeast is the biggest legend to ever exist on this platform."
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@CustomName",
+        "toolbarStateKey": "EhpVZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCfolKsRdIpJxJ15eRdXdSeg",
+        "displayName": "@CustomName",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_mm2ytspHMHSb9pQcLryTmD3JnVzE15qYJrwhhD5PC7Bgo=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": true,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCfolKsRdIpJxJ15eRdXdSeg",
+           "canonicalBaseUrl": "/@CustomName"
+          }
+         }
+        },
+        "innerBadgeA11y": "@CustomName, verified user",
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "1.6K",
+        "likeCountNotliked": "1.6K",
+        "replyCount": "14",
+        "likeButtonA11y": "Like this comment along with 1.6K other people",
+        "likeCountA11y": "1.6K likes",
+        "replyCountA11y": "14 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3dFMkNQdk53MFd1cVJJbWJCNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "Ugwz1AbUeXcrS8tZk-B4AaABAg",
+        "content": {
+         "content": "Who will be there in 2027?"
+        },
+        "publishedTime": "2 days ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@Nathan-t1u2z",
+        "toolbarStateKey": "EhpVZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCPwvlAD9pVFwub3s_WArjGg",
+        "displayName": "@Nathan-t1u2z",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_kL7daW0mm9R_yCcc_-7ACB2lV35Z9XJTxD7SZFJYjPcFkWqZ4sFO5qPsN-v2vqL0FIzQ=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCPwvlAD9pVFwub3s_WArjGg",
+           "canonicalBaseUrl": "/@Nathan-t1u2z"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "44",
+        "likeCountNotliked": "43",
+        "replyCount": "1",
+        "likeButtonA11y": "Like this comment along with 43 other people",
+        "likeCountA11y": "43 likes",
+        "replyCountA11y": "1 reply",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3d6MUFiVWVYY3JTOHRaay1CNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgzmmzP8Dk5z3T00UrN4AaABAg",
+        "content": {
+         "content": "Lets give a huge round of applause for jimmy who spent millions of dollars on it"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@shortsverse6658",
+        "toolbarStateKey": "EhpVZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCwQpBVVFfAIL8FbIMPtZhmA",
+        "displayName": "@shortsverse6658",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_m8XKHqSWkWTWqWfEqmk_VKzILNNjD_Lzb82OiQOJGQrEQgbhrNF_TgQFrd7LuMlqJAqQ=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCwQpBVVFfAIL8FbIMPtZhmA",
+           "canonicalBaseUrl": "/@shortsverse6658"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "848",
+        "likeCountNotliked": "847",
+        "replyCount": "14",
+        "likeButtonA11y": "Like this comment along with 847 other people",
+        "likeCountA11y": "847 likes",
+        "replyCountA11y": "14 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3ptbXpQOERrNXozVDAwVXJONEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "Ugyx__dWNpdm_YPn5at4AaABAg",
+        "content": {
+         "content": "Well done!  It was fun to watch."
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@Funfoods",
+        "toolbarStateKey": "EhpVZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCX9RpgtsnCr77AsFRR1pFIA",
+        "displayName": "@Funfoods",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_n3zO5_7JZwo-YQEGtEtQDnBIrO3xo2FPZVyQ6EYF831LQ=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": true,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCX9RpgtsnCr77AsFRR1pFIA",
+           "canonicalBaseUrl": "/@Funfoods"
+          }
+         }
+        },
+        "innerBadgeA11y": "@Funfoods, verified user",
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "748",
+        "likeCountNotliked": "747",
+        "replyCount": "14",
+        "likeButtonA11y": "Like this comment along with 747 other people",
+        "likeCountA11y": "747 likes",
+        "replyCountA11y": "14 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3l4X19kV05wZG1fWVBuNWF0NEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgxbEWnLM9e2yLiY25d4AaABAg",
+        "content": {
+         "content": "The glass bridge was amazing"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@5MadMovieMakers",
+        "toolbarStateKey": "EhpVZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCLkZVEXz_qObWr7hAEbS_pQ",
+        "displayName": "@5MadMovieMakers",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_m_HacbRsFWToHwnxwoZRFsLPGdHSq0GCQGcsTkUWV1FXc=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": true,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCLkZVEXz_qObWr7hAEbS_pQ",
+           "canonicalBaseUrl": "/@5MadMovieMakers"
+          }
+         }
+        },
+        "innerBadgeA11y": "@5MadMovieMakers, verified user",
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "3K",
+        "likeCountNotliked": "3K",
+        "replyCount": "13",
+        "likeButtonA11y": "Like this comment along with 3K other people",
+        "likeCountA11y": "3K likes",
+        "replyCountA11y": "13 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3hiRVduTE05ZTJ5TGlZMjVkNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgxNV8xSaMupkexz4cZ4AaABAg",
+        "content": {
+         "content": "About to be his first video with a billion views"
+        },
+        "publishedTime": "4 days ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@overcookedtoastintheoven",
+        "toolbarStateKey": "EhpVZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCAV2qocGQQ9_-7sxLo_7eMg",
+        "displayName": "@overcookedtoastintheoven",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/BlCWibEblgg7Dbz0Y2-sb0SlHtk5ZnE4kH9RSgWNnax5-r140QkQcHrhPkdHD4eBPZzXk0y9=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCAV2qocGQQ9_-7sxLo_7eMg",
+           "canonicalBaseUrl": "/@overcookedtoastintheoven"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "24",
+        "likeCountNotliked": "23",
+        "replyCount": "3",
+        "likeButtonA11y": "Like this comment along with 23 other people",
+        "likeCountA11y": "23 likes",
+        "replyCountA11y": "3 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3hOVjh4U2FNdXBrZXh6NGNaNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "Ugz9CdByNtbeBKNJPkt4AaABAg",
+        "content": {
+         "content": "Did they film this in an aircraft hanger!? Would love a behind the scenes vid."
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@WesDavies86",
+        "toolbarStateKey": "EhpVZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCB29YwVijDL98e3cESRzWBA",
+        "displayName": "@WesDavies86",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/twXtETgervSlKXLlIjIarwSXBY8S0nlH5w62Y_r5GrnrS7m6sNIPH2mz1h0zybE3pdIZoMMNwsw=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCB29YwVijDL98e3cESRzWBA",
+           "canonicalBaseUrl": "/@WesDavies86"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "685",
+        "likeCountNotliked": "684",
+        "replyCount": "5",
+        "likeButtonA11y": "Like this comment along with 684 other people",
+        "likeCountA11y": "684 likes",
+        "replyCountA11y": "5 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3o5Q2RCeU50YmVCS05KUGt0NEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgxOn93NtCV3kLM_VD14AaABAg",
+        "content": {
+         "content": "Jimmy: sees a pretty cool TV show.\n\nalso Jimmy: Casually remakes the entire game."
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@The1Xking",
+        "toolbarStateKey": "EhpVZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCRDWgExUHWSmzws5tgc50wA",
+        "displayName": "@The1Xking",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/272svMUz9MMq2s6IsYCe5UOXm230ViHJeam9apTldmYyiL_8kQo4t8bCeM9v6G8bSi7oVZWMqkM=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCRDWgExUHWSmzws5tgc50wA",
+           "canonicalBaseUrl": "/@The1Xking"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "376",
+        "likeCountNotliked": "375",
+        "replyCount": "1",
+        "likeButtonA11y": "Like this comment along with 375 other people",
+        "likeCountA11y": "375 likes",
+        "replyCountA11y": "1 reply",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3hPbjkzTnRDVjNrTE1fVkQxNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgyGOpgpZiVRRtTOqZ14AaABAg",
+        "content": {
+         "content": "This is possible because he loves what he do, he loves his job, everything you do with love, succeeds!"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@Novadimensao12",
+        "toolbarStateKey": "EhpVZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCkrG2n317pnJsxxadif75pQ",
+        "displayName": "@Novadimensao12",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/qUGDCUzHxqIPc27pr6KycQWAEwl1cnSUEqsdP08syGwdPcWtJp8V5p4UlmBlCZbxkW7lhvVmzQ=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCkrG2n317pnJsxxadif75pQ",
+           "canonicalBaseUrl": "/@Novadimensao12"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "1K",
+        "likeCountNotliked": "1K",
+        "replyCount": "7",
+        "likeButtonA11y": "Like this comment along with 1K other people",
+        "likeCountA11y": "1K likes",
+        "replyCountA11y": "7 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3lHT3BncFppVlJSdFRPcVoxNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3g1VlVReUFCZDhBajhrNlpSNEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3g1VlVReUFCZDhBajhrNlpSNEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "Ugx5VUQyABd8Aj8k6ZR4AaABAg",
+        "content": {
+         "content": "This video might reach 1B views before 2027 😭"
+        },
+        "publishedTime": "2 days ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@A.M.C-21",
+        "toolbarStateKey": "EhpVZ3g1VlVReUFCZDhBajhrNlpSNEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCmKTWRGoOSQJL8Qj0K6w70g",
+        "displayName": "@A.M.C-21",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ORowD_u3kXKUWKpDEODf_pIkavXXyA0yAeNLbXDnx7E47BN9U6pPkgwC6arD-B6RsGKTSCnJqA=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCmKTWRGoOSQJL8Qj0K6w70g",
+           "canonicalBaseUrl": "/@A.M.C-21"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "6",
+        "likeCountNotliked": "5",
+        "replyCount": "",
+        "likeButtonA11y": "Like this comment along with 5 other people",
+        "likeCountA11y": "5 likes",
+        "replyCountA11y": "0 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3g1VlVReUFCZDhBajhrNlpSNEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3g1VlVReUFCZDhBajhrNlpSNEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgypH1vcIis09yH9P554AaABAg",
+        "content": {
+         "content": "This will make everybody else look lazy for the home made videos. 3+ mil to pull this off? This is a whole new level! Hats off!!! 👏🏻👏🏻👏🏻"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@doctor-dan",
+        "toolbarStateKey": "EhpVZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCDeGjB4tHXEGPcIw5umDyKA",
+        "displayName": "@doctor-dan",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_lV9WPD2KjXS5R35QPpwwq-5YPW82tlTxmylBtC2Jyc6uQ=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCDeGjB4tHXEGPcIw5umDyKA",
+           "canonicalBaseUrl": "/@doctor-dan"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "484",
+        "likeCountNotliked": "483",
+        "replyCount": "6",
+        "likeButtonA11y": "Like this comment along with 483 other people",
+        "likeCountA11y": "483 likes",
+        "replyCountA11y": "6 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3lwSDF2Y0lpczA5eUg5UDU1NEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "Ugzji4L4o2urlJ-sd294AaABAg",
+        "content": {
+         "content": "This is so impressive considering all of the thought needed to make the games fair and safe"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@memepage892",
+        "toolbarStateKey": "EhpVZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCF_H-xKUOgD99JRWqcj6Txg",
+        "displayName": "@memepage892",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/IBKSMGHjQyShtLJJn1YZFypFR4Yv-1TOmEjryXG14ya36qLSP0fWecnRItQFWw3hBIkH20z0ng=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCF_H-xKUOgD99JRWqcj6Txg",
+           "canonicalBaseUrl": "/@memepage892"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "854",
+        "likeCountNotliked": "853",
+        "replyCount": "9",
+        "likeButtonA11y": "Like this comment along with 853 other people",
+        "likeCountA11y": "853 likes",
+        "replyCountA11y": "9 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3pqaTRMNG8ydXJsSi1zZDI5NEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgwDCXWyQBHXZtQFgK54AaABAg",
+        "content": {
+         "content": "This was INSANE! & you've completely changed the winner's life, Mr Beast you're a legend 🔥"
+        },
+        "publishedTime": "5 years ago",
+        "replyLevel": 0,
+        "authorButtonA11y": "@yammy",
+        "toolbarStateKey": "EhpVZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UCxkbgf3doLf0XwmhIDTq28A",
+        "displayName": "@yammy",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/dht6pg4dBvTDp6GVLQP-7nFAAIg_Ze9AtIYvRzBUehORXt1Z_Yj-SZUB3yFUOvheVAiD41xi1Q=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": true,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UCxkbgf3doLf0XwmhIDTq28A",
+           "canonicalBaseUrl": "/@yammy"
+          }
+         }
+        },
+        "innerBadgeA11y": "@yammy, verified user",
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "1.2K",
+        "likeCountNotliked": "1.2K",
+        "replyCount": "19",
+        "likeButtonA11y": "Like this comment along with 1.2K other people",
+        "likeCountA11y": "1.2K likes",
+        "replyCountA11y": "19 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3dEQ1hXeVFCSFhadFFGZ0s1NEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dyb3JrandtSFdNQWN3Vms1NEFhQUJBZyAoKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commentEntityPayload": {
+       "key": "EhpVZ3dyb3JrandtSFdNQWN3Vms1NEFhQUJBZyAoKAE%3D",
+       "properties": {
+        "commentId": "UgwrorkjwmHWMAcwVk54AaABAg",
+        "content": {
+         "content": "6:31 the lady that said \"Are you serious?\" looked familier.",
+         "commandRuns": [
+          {
+           "startIndex": 0,
+           "length": 4,
+           "onTap": {
+            "innertubeCommand": {
+             "watchEndpoint": {
+              "videoId": "0e3GPea1Tyg",
+              "startTimeSeconds": 391
+             }
+            }
+           }
+          }
+         ]
+        },
+        "publishedTime": "6 days ago (edited)",
+        "replyLevel": 0,
+        "authorButtonA11y": "@KRHasabigfamily",
+        "toolbarStateKey": "EhpVZ3dyb3JrandtSFdNQWN3Vms1NEFhQUJBZyAsKAE%3D"
+       },
+       "author": {
+        "channelId": "UC_ldXoLJo5RY7pQkGk2VpXg",
+        "displayName": "@KRHasabigfamily",
+        "avatarThumbnailUrl": "https://yt3.ggpht.com/ytc/AIdro_lFFW-nj60JfhTG590s75U0dWxzJiGsU07Mq2tqA7-t2yj2XpI=s88-c-k-c0x00ffffff-no-rj",
+        "isVerified": false,
+        "isCurrentUser": false,
+        "isCreator": false,
+        "channelCommand": {
+         "innertubeCommand": {
+          "browseEndpoint": {
+           "browseId": "UC_ldXoLJo5RY7pQkGk2VpXg",
+           "canonicalBaseUrl": "/@KRHasabigfamily"
+          }
+         }
+        },
+        "isArtist": false
+       },
+       "toolbar": {
+        "likeCountLiked": "3",
+        "likeCountNotliked": "2",
+        "replyCount": "",
+        "likeButtonA11y": "Like this comment along with 2 other people",
+        "likeCountA11y": "2 likes",
+        "replyCountA11y": "0 replies",
+        "likeInactiveTooltip": "Like",
+        "likeActiveTooltip": "Unlike",
+        "dislikeInactiveTooltip": "Dislike",
+        "dislikeActiveTooltip": "Remove dislike",
+        "heartActiveTooltip": "❤ by @MrBeast"
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "EhpVZ3dyb3JrandtSFdNQWN3Vms1NEFhQUJBZyAsKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "engagementToolbarStateEntityPayload": {
+       "key": "EhpVZ3dyb3JrandtSFdNQWN3Vms1NEFhQUJBZyAsKAE%3D",
+       "likeState": "TOOLBAR_LIKE_STATE_INDIFFERENT",
+       "heartState": "TOOLBAR_HEART_STATE_UNHEARTED"
+      }
+     }
+    }
+   ],
+   "timestamp": {
+    "seconds": "1797375311",
+    "nanos": 299351168
+   }
+  }
+ }
+}

@@ -127,9 +127,14 @@ captures (`tools/capture.mjs`). Signed-in captures from the device contain accou
    | ad or tracker requests get through | `rules/network.txt` |
    | Shorts show up with Settings › Hide Shorts on | `rules/shorts.txt` |
    | recent searches show with Settings › Show recent searches off | `rules/search-history.txt` |
-   | Paste/🐞 missing from the top bar | `topbar.js` CONFIG |
+   | Paste or the Debug ladybug missing from the top bar | `topbar.js` CONFIG |
    | background play stops | `background.js` |
    | a tap opens in browse instead of the player | `router.js` or `YTCore/Routing` |
+   | downloads fail (Debug › Downloads shows the reason) | `YTCore/Download/VideoDownload.swift` `Client` (compare with yt-dlp's `visionos` entry) |
+   | age-restricted downloads fail ("challenge solver: …", HTTP 403 after the wait) | `scripts/ejs/*` (update from the next yt-dlp release) or `YTCore/Download/SignedInDownload.swift` |
+   | downloads stop in the background or don't resume after a relaunch | `Media/DownloadController.swift` / `BackgroundTransfers.swift` / `ForegroundTransfers.swift` (logic in `YTCore/Download/DownloadJob.swift`) |
+   | a downloaded video's comments or description are missing (Debug log `Download … details not saved`) | `YTCore/Download/WatchDetailsParser.swift` (re-capture `js/fixtures/next/`) |
+   | a downloaded video won't play or its page looks wrong | `Web/OfflineSchemeHandler.swift`, `scripts/offline/watch.js` |
 5. Check upstream for the same breakage. Look for `m.youtube.com` lines in uBO's
    `quick-fixes.txt`/`filters.txt`, and in Brave's `brave-video-bg-play*.js`. RULES use uBO's
    `json-prune` path dialect, so most fixes port line by line.

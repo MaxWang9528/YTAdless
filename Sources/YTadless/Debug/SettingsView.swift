@@ -116,6 +116,14 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Use my account for age-restricted downloads", isOn: $settings.signedInDownloads)
+            } header: {
+                Text("Downloads")
+            } footer: {
+                Text("Downloads normally go to YouTube without your account. When YouTube says a video needs you to confirm your age (or keeps asking you to prove you're not a bot), YTadless asks again as the account you're signed in to here: your YouTube cookies are sent only to www.youtube.com, and the video's player script is run on this iPhone to unlock its links (yt-dlp's solver). YouTube may wait a few seconds, the length of the ad it would have shown, before the download starts.")
+            }
+
+            Section {
                 Toggle("Hide segment marks in full screen", isOn: $settings.hideMarkersInFullscreen)
             } footer: {
                 Text("Hides the SponsorBlock and on-device AI marks on the seek bar in landscape full screen. Skip and Undo buttons still appear.")
@@ -136,7 +144,7 @@ struct SettingsView: View {
             } header: {
                 Text("Pages")
             } footer: {
-                Text("Open Debug with 🐞 in the top bar or the ladybug in the player's header.")
+                Text("Open Debug with the ladybug in the top bar or in the player's header.")
             }
 
             Section {

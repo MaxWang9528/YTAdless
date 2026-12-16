@@ -1,0 +1,719 @@
+{
+ "contents": {
+  "twoColumnWatchNextResults": {
+   "results": {
+    "results": {
+     "contents": [
+      {
+       "videoPrimaryInfoRenderer": {
+        "title": {
+         "runs": [
+          {
+           "text": "Baby Shark Dance | "
+          },
+          {
+           "text": "#babyshark",
+           "navigationEndpoint": {
+            "browseEndpoint": {
+             "browseId": "FEhashtag",
+             "params": "6gUPCgliYWJ5c2hhcmsQARgB"
+            }
+           }
+          },
+          {
+           "text": " Most Viewed Video | Animal Songs | PINKFONG Songs for Children"
+          }
+         ]
+        },
+        "viewCount": {
+         "videoViewCountRenderer": {
+          "viewCount": {
+           "simpleText": "17,686,683,503 views"
+          },
+          "extraShortViewCount": {
+           "simpleText": "17B"
+          },
+          "entityKey": "EgtYcVpzb2VzYTU1dyDCASgB",
+          "originalViewCount": "17686683503"
+         }
+        },
+        "videoActions": {
+         "menuRenderer": {
+          "topLevelButtons": [
+           {
+            "segmentedLikeDislikeButtonViewModel": {
+             "likeButtonViewModel": {
+              "likeButtonViewModel": {
+               "toggleButtonViewModel": {
+                "toggleButtonViewModel": {
+                 "defaultButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "LIKE",
+                   "title": "47M",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "modalEndpoint": {
+                         "modal": {
+                          "modalWithTitleAndButtonRenderer": {
+                           "title": {
+                            "simpleText": "Like this video?"
+                           },
+                           "content": {
+                            "simpleText": "Sign in to make your opinion count."
+                           },
+                           "button": {
+                            "buttonRenderer": {
+                             "style": "STYLE_MONO_FILLED",
+                             "size": "SIZE_DEFAULT",
+                             "isDisabled": false,
+                             "text": {
+                              "simpleText": "Sign in"
+                             },
+                             "navigationEndpoint": {
+                              "signInEndpoint": {
+                               "nextEndpoint": {
+                                "likeEndpoint": {
+                                 "status": "LIKE",
+                                 "target": {
+                                  "videoId": "XqZsoesa55w"
+                                 },
+                                 "likeParams": "Cg0KC1hxWnNvZXNhNTV3IAEyCwjeiofZBhDgpux3"
+                                }
+                               },
+                               "idamTag": "66426"
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "accessibilityText": "like this video along with 47,176,165 other people",
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TONAL",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+                   "accessibilityId": "id.video.like.button",
+                   "tooltip": "I like this"
+                  }
+                 },
+                 "toggledButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "LIKE",
+                   "title": "47M",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "likeEndpoint": {
+                         "status": "INDIFFERENT",
+                         "target": {
+                          "videoId": "XqZsoesa55w"
+                         },
+                         "removeLikeParams": "Cg0KC1hxWnNvZXNhNTV3GAEqCwjeiofZBhC6i-13"
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "accessibilityText": "like this video along with 47,176,165 other people",
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TONAL",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+                   "accessibilityId": "id.video.like.button",
+                   "tooltip": "Unlike"
+                  }
+                 },
+                 "identifier": "watch-like",
+                 "isTogglingDisabled": true
+                }
+               },
+               "likeStatusEntityKey": "EgtYcVpzb2VzYTU1dyA-KAE%3D",
+               "likeStatusEntity": {
+                "key": "EgtYcVpzb2VzYTU1dyA-KAE%3D",
+                "likeStatus": "INDIFFERENT"
+               }
+              }
+             },
+             "iconType": "LIKE_ICON_TYPE_UNKNOWN",
+             "likeCountEntity": {
+              "key": "EgtYcVpzb2VzYTU1dyC9AygB",
+              "likeCountIfLiked": {
+               "content": "47M"
+              },
+              "likeCountIfDisliked": {
+               "content": "47M"
+              },
+              "likeCountIfIndifferent": {
+               "content": "47M"
+              },
+              "expandedLikeCountIfLiked": {
+               "content": "47,176,165"
+              },
+              "expandedLikeCountIfDisliked": {
+               "content": "47,176,164"
+              },
+              "expandedLikeCountIfIndifferent": {
+               "content": "47,176,164"
+              },
+              "likeCountLabel": {
+               "content": "Likes"
+              },
+              "likeButtonA11yText": {
+               "content": "like this video along with 47,176,165 other people"
+              },
+              "likeCountIfLikedNumber": "47176165",
+              "likeCountIfDislikedNumber": "47176164",
+              "likeCountIfIndifferentNumber": "47176164",
+              "shouldExpandLikeCount": false,
+              "sentimentFactoidA11yTextIfLiked": {
+               "content": "47,176,165 likes"
+              },
+              "sentimentFactoidA11yTextIfDisliked": {
+               "content": "47,176,164 likes"
+              }
+             },
+             "dynamicLikeCountUpdateData": {
+              "updateStatusKey": "like_count_update_status_key",
+              "placeholderLikeCountValuesKey": "like_count_placeholder_values_key",
+              "updateDelayLoopId": "like_count_update_delay_loop_id",
+              "updateDelaySec": 5
+             },
+             "teasersOrderEntityKey": "EgtYcVpzb2VzYTU1dyD8AygB"
+            }
+           }
+          ]
+         }
+        },
+        "dateText": {
+         "simpleText": "Jun 17, 2016"
+        },
+        "relativeDateText": {
+         "simpleText": "10 years ago"
+        }
+       }
+      },
+      {
+       "videoSecondaryInfoRenderer": {
+        "owner": {
+         "videoOwnerRenderer": {
+          "thumbnail": {
+           "thumbnails": [
+            {
+             "url": "https://yt3.ggpht.com/1k_R7xtChDwD1MMJOHf6tjoXdyYDwV7JjRSR9Em0qlz69oJO3QeseGowGcJvI9khogep4N65DEQ=s48-c-k-c0x00ffffff-no-rj",
+             "width": 48,
+             "height": 48
+            },
+            {
+             "url": "https://yt3.ggpht.com/1k_R7xtChDwD1MMJOHf6tjoXdyYDwV7JjRSR9Em0qlz69oJO3QeseGowGcJvI9khogep4N65DEQ=s88-c-k-c0x00ffffff-no-rj",
+             "width": 88,
+             "height": 88
+            },
+            {
+             "url": "https://yt3.ggpht.com/1k_R7xtChDwD1MMJOHf6tjoXdyYDwV7JjRSR9Em0qlz69oJO3QeseGowGcJvI9khogep4N65DEQ=s176-c-k-c0x00ffffff-no-rj",
+             "width": 176,
+             "height": 176
+            }
+           ]
+          },
+          "title": {
+           "runs": [
+            {
+             "text": "Baby Shark - Pinkfong Kids’ Songs & Stories",
+             "navigationEndpoint": {
+              "browseEndpoint": {
+               "browseId": "UCcdwLMPsaU2ezNSJU1nFoBQ",
+               "canonicalBaseUrl": "/channel/UCcdwLMPsaU2ezNSJU1nFoBQ"
+              }
+             }
+            }
+           ]
+          },
+          "navigationEndpoint": {
+           "browseEndpoint": {
+            "browseId": "UCcdwLMPsaU2ezNSJU1nFoBQ",
+            "canonicalBaseUrl": "/@Pinkfong"
+           }
+          },
+          "subscriberCountText": {
+           "simpleText": "85.5M subscribers"
+          },
+          "badges": [
+           {
+            "metadataBadgeRenderer": {
+             "icon": {
+              "iconType": "AUDIO_BADGE"
+             },
+             "style": "BADGE_STYLE_TYPE_VERIFIED_ARTIST",
+             "tooltip": "Official Artist Channel"
+            }
+           }
+          ]
+         }
+        },
+        "defaultExpanded": false,
+        "descriptionCollapsedLines": 3,
+        "attributedDescription": {
+         "content": "👇 Subscribe and watch new videos uploaded every week👇\n   / @pinkfong  \n\n⭐️ ✨ ⭐️ [NEW CHANNEL] Subscribe 👶🏼 Bebefinn - Nursery Rhymes & Kids Songs ⭐️ \n   / @bebefinn  \n\nWatch 🦈Baby Shark from 👶🏼 Bebefinn: https://link.cleve.re/11982/01\n\nWatch the 10 billion viewed Baby Shark Dance 🦈 ➡️   • Baby Shark Dance | #babyshark Most Viewed ...  \n\n❤️Download [Baby Shark Best Kids Songs & Stories app] ⬇\nhttps://fong.kr/119/09\n\n🎁 Visit our Official Store:\nhttps://link.cleve.re/10483/\n\n🎁Buy Pinkfong & Baby Shark Sound Books:\nhttps://fong.kr/10826/\n\nJoin BabySharkChallenge Now! 🦈🦈🦈🦈\n   • Pinkfong! Baby Shark Challenge | Baby Shar...  \n\nYou are watching the original Pinkfong Baby Shark Dance video. \nJoin Pinkfong's Baby Shark Challenge by uploading your own videos on social media! \n\n----\n★ Lyrics\n\nBaby Shark\n\nBaby shark, doo doo doo doo doo doo.\nBaby shark, doo doo doo doo doo doo.\nBaby shark, doo doo doo doo doo doo.\nBaby shark!\n\nMommy shark, doo doo doo doo doo doo.\nMommy shark, doo doo doo doo doo doo.\nMommy shark, doo doo doo doo doo doo.\nMommy shark!\n\nDaddy shark, doo doo doo doo doo doo.\nDaddy shark, doo doo doo doo doo doo.\nDaddy shark, doo doo doo doo doo doo.\nDaddy shark!\n\nGrandma shark, doo doo doo doo doo doo.\nGrandma shark, doo doo doo doo doo doo.\nGrandma shark, doo doo doo doo doo doo.\nGrandma shark!\n\nGrandpa shark, doo doo doo doo doo doo.\nGrandpa shark, doo doo doo doo doo doo.\nGrandpa shark, doo doo doo doo doo doo.\nGrandpa shark!\n\nLet’s go hunt, doo doo doo doo doo doo.\nLet’s go hunt, doo doo doo doo doo doo.\nLet’s go hunt, doo doo doo doo doo doo.\nLet’s go hunt!\n\nRun away, doo doo doo doo doo doo.\nRun away, doo doo doo doo doo doo.\nRun away, doo doo doo doo doo doo.\nRun away!\n\nSafe at last, doo doo doo doo doo doo.\nSafe at last, doo doo doo doo doo doo.\nSafe at last, doo doo doo doo doo doo.\nSafe at last!\n\nIt’s the end, doo doo doo doo doo doo.\nIt’s the end, doo doo doo doo doo doo.\nIt’s the end, doo doo doo doo doo doo.\nIt’s the end!\n\n----\nSubscribe to PINKFONG's YouTube channel for hundreds of kids' favorite songs and stories, including phonics songs, nursery rhymes, bedtime lullabies, children's classics, fairy tales and more!\n\nEnjoy educational songs and stories for preschool kids created by experts in children's education.\n\n⭐️ Get your Pinkfong Toys NOW at Amazon️⭐️\nLink : https://link.cleve.re/10483/\nVisit our Official Store: \n★ Buy Baby Shark Sound Book: https://fong.kr/10826/\n★ Buy Baby Shark Plush Toy: https://link.cleve.re/BSPlush/\n\nFollow us on Facebook for new updates and free promotions.\n★ Facebook:   / pinkfong.official   \n★ Instagram:   / pinkfong.official   \n★ Twitter:   / pinkfong_usa  \n★ Website:  https://www.pinkfong.com/en \n★ Official Merch Store: https://www.amazon.com/pinkfong\n★ Many Thanks to all of our 100 Million Subscribers on Youtube Channels!🎈\n\nPlease take a moment, and participate in a survey for better contents ✅\nWe would love to hear anything from you! \n\n➡️  https://forms.gle/83JN6rvW11oWcB977\n\nSong origin: Traditional Nursery Rhyme \nMusical arrangement by Pinkfong (Smart Study Co., Ltd.), KizCastle\nSinger: Bommie Catherine Han, Hope Marie Segoine, Anipen Matthew Digiacomo, Robert William Gardiner,Charity Wynn Segoine\n\nCopyright © 2016 Smart Study Co., Ltd. All Rights Reserved.\n#babysharkdance #forkids #animalsong #babyshark #nurseryrhymes #pinkfong #kids",
+         "commandRuns": [
+          {
+           "startIndex": 56,
+           "length": 16,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UCcdwLMPsaU2ezNSJU1nFoBQ",
+              "canonicalBaseUrl": "/channel/UCcdwLMPsaU2ezNSJU1nFoBQ"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 154,
+           "length": 16,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "UC-cY4X2sLECUhishGNiyofQ",
+              "canonicalBaseUrl": "/channel/UC-cY4X2sLECUhishGNiyofQ"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 211,
+           "length": 30,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haFlWcnNublRiZ0RfVVNKWjBwZFFIenxBTnNnTVlUWnBaUGVQUmVuMU5oZnRtRWdaYjdCQy1CM2NQNWZkekZZb0NIWkF0T21pdGVPMHBjY3ZHemtRemZfWWtnWlhHeXgwYnI3YXJXRS1VajVheVRsRjhiaE9HTF8xR2hy&q=https%3A%2F%2Flink.cleve.re%2F11982%2F01&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 293,
+           "length": 52,
+           "onTap": {
+            "innertubeCommand": {
+             "watchEndpoint": {
+              "videoId": "XqZsoesa55w",
+              "startTimeSeconds": 0
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 403,
+           "length": 22,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haFBOS2EyaER0Qkx2SnhmMG9DWHNTTXxBTnNnTVlRbmpWaHAzcFdhWk91Yk41YldTSG5WUFgwTTRBblQzNW9PeEg0ZDd4Q2Y0UTRhTzZGaG9YenFDVzdsMHk3M2QzMzRYQ2xsWTJwMWFSSlpnek5GOTdaSGotQTViMHkz&q=https%3A%2F%2Ffong.kr%2F119%2F09&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 456,
+           "length": 28,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ3QyT2h0Ymd1THB5UW4xbmJQY3FnSXxBTnNnTVlRRnJnQzRGMHFnTzJxQl80Wk1YVUNreEVheFVyMmJDU2JPSXhiYkVBby0xaHdjR3EzZkd6VUdlekJUWnVrOW0ydEdPRjNhM2ZONnhIaUZsUm5RWFRtZnlhWDlWV0Jk&q=https%3A%2F%2Flink.cleve.re%2F10483%2F&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 527,
+           "length": 22,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hamFoQmlVYVRGQm45QkVzT3NFcmU2M3xBTnNnTVlTVWJFV0xNRER0NkI0ZWhKUGVqQWpIemJqUlhGdU5vMmFPMk0zTG9haU8xN1ZEVzk3YzVZMjZZU25GOFZTNHNBTldJbzdERHI1UWNHU2RPSHJBcTkwNGFkbDlVMkw3&q=https%3A%2F%2Ffong.kr%2F10826%2F&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 589,
+           "length": 52,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "VLPLQiKLJnked44qohZMuNHqmYFTOwb07in5",
+              "canonicalBaseUrl": "/playlist?list=PLQiKLJnked44qohZMuNHqmYFTOwb07in5"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2336,
+           "length": 28,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1halVmU1dzSlRvTy1QSUhUY1NxLWx3ZHxBTnNnTVlTLWJ5Uzh5R3lvSm5aRDZGdk1DNll5WWFnX3VIWnJCUzV0QVo1aFRnaVlURlhoVk50cmFrYWJLalpvZk9aUU1fdGEtWFY2TERvTDN1d21UZ1UxT211aVdhQ2dKNUxx&q=https%3A%2F%2Flink.cleve.re%2F10483%2F&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2421,
+           "length": 22,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ3VWbHZWMDRKNkN0TTlGV243ZERwc3xBTnNnTVlTSVdrb0lnOFZRMlphclJfelE4SzFCNnRuVEhFVlJQR0wtVmxrSkFGUElCVW0tOUxZdW9XWjNGRFBkT3kyTlhDWG5RbHJIY3V6cHROQ21HR1Z2WnMxd28tNE9sM19O&q=https%3A%2F%2Ffong.kr%2F10826%2F&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2472,
+           "length": 30,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hajVDQ3RLS2NLWFNHaUpSNnpHQURFdHxBTnNnTVlTSkgyNjY2ZjBKVk8xOFJvYlR5M0VnYlFFN1E2cXdORUlxYW1LanIzd3dzYk83T241T1NLSDRBekRaQ2lLcDBkNkhHdkVDOE1reE8wTTdzaWV1Y0dJM0drblVfM09q&q=https%3A%2F%2Flink.cleve.re%2FBSPlush%2F&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2575,
+           "length": 23,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZzlmZGVnYzhzdDB4UlpNdFBnTVpVZXxBTnNnTVlTWm05b2hmdFR3azBBRklpMzhrWXdMc3NCX0Z5MmdiQkpkQUQzbHlxcGNzcW44a1BuUmtOYnB1cmhwSV9scWtQcFhHVUhkOE8tanJkcXE1eWJqV3M2Z1F6RFgxN3hW&q=https%3A%2F%2Fwww.facebook.com%2Fpinkfong.official&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2613,
+           "length": 23,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hanA5bVpYbzBER1NURDRELXQxYmxaZXxBTnNnTVlUeFNmSmJGdnljdUpyM3pRclhDSFNTcG9WQlU1TEVVMEY5TkNiVVNUXzJBU1pwUmoxelZiX2I1NWhUbUxzM2kwcW9Ba1RzOFJYTzJWcmk0RzJXRndHcVNTS01LZmJl&q=https%3A%2F%2Finstagram.com%2Fpinkfong.official&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2649,
+           "length": 18,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haElHNC1UNTYzVTBSb1hpQWY1dDFCZnxBTnNnTVlTeHY4U05ZQUg0OEUyYkFjX0VMd1JLLUh0cFJ3bUlyQmxOaVVmVU54VG1QVE5jeE14YnhfRDU3S0hwN3VjSDdzZWNQM0t6eG9QU3NjTkI3YnVaamtzei1mX1FGOTBx&q=https%3A%2F%2Ftwitter.com%2Fpinkfong_usa&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2680,
+           "length": 27,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haEozdDdXTHN3UHpaQTBCYzVWdUZCV3xBTnNnTVlURWREWDgxSGxxWHF4NUVzbjJTT2Z2MUNndTZQZkhTUjU0TFlsRXBwaXZNYUhqY3VJTTByNlFRZWJxSU5fenVaQ1d2U2hSZzlKbFNLMWlBWUppVHphUVljUXZIQW50&q=https%3A%2F%2Fwww.pinkfong.com%2Fen&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2733,
+           "length": 31,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hak5UZXAwX2FYMElBTGRSQ0xXb2RzSnxBTnNnTVlUT08xMnZqZFdDZzlPMzFQRkw0VXZ2ak5CcUc0QXRrbkxMekI2Q3k4VmtIYV9WVnd3R1RseVFpS1p1dHZJN19RVnVIeW4tZk5CVjU5VmVBeW56cWZ2UExMY0tSdGZ0&q=https%3A%2F%2Fwww.amazon.com%2Fpinkfong&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 2960,
+           "length": 35,
+           "onTap": {
+            "innertubeCommand": {
+             "urlEndpoint": {
+              "url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haVhNUVRkT3Z2bmZrQmlfclZEclNmUXxBTnNnTVlTcFpVaGJSUGwzVndKV1JnSlY4WUtSUlRKVjRoSzlQLXNQYkJ4OWRYYUY4bEV6aUhzTGdiNEJ3VmZ6RTBJRXZQS05MV0NIUDM3QUpnUkFJRjljREt5SGNXMm5mZDdi&q=https%3A%2F%2Fforms.gle%2F83JN6rvW11oWcB977&v=XqZsoesa55w",
+              "target": "TARGET_NEW_WINDOW",
+              "nofollow": true
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 3286,
+           "length": 15,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "FEhashtag",
+              "params": "6gUUCg5iYWJ5c2hhcmtkYW5jZRABGAE%3D"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 3302,
+           "length": 8,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "FEhashtag",
+              "params": "6gUNCgdmb3JraWRzEAEYAQ%3D%3D"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 3311,
+           "length": 11,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "FEhashtag",
+              "params": "6gUQCgphbmltYWxzb25nEAEYAQ%3D%3D"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 3323,
+           "length": 10,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "FEhashtag",
+              "params": "6gUPCgliYWJ5c2hhcmsQARgB"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 3334,
+           "length": 14,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "FEhashtag",
+              "params": "6gUTCg1udXJzZXJ5cmh5bWVzEAEYAQ%3D%3D"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 3349,
+           "length": 9,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "FEhashtag",
+              "params": "6gUOCghwaW5rZm9uZxABGAE%3D"
+             }
+            }
+           }
+          },
+          {
+           "startIndex": 3359,
+           "length": 5,
+           "onTap": {
+            "innertubeCommand": {
+             "browseEndpoint": {
+              "browseId": "FEhashtag",
+              "params": "6gUKCgRraWRzEAEYAQ%3D%3D"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "compositeVideoPrimaryInfoRenderer": {}
+      },
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "videoMetadataCarouselViewModel": {
+           "carouselTitles": [
+            {
+             "carouselTitleViewModel": {
+              "title": "Try YouTube Kids",
+              "previousButton": {
+               "buttonViewModel": {
+                "iconName": "CHEVRON_LEFT",
+                "accessibilityText": "Previous",
+                "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                "type": "BUTTON_VIEW_MODEL_TYPE_TONAL",
+                "buttonSize": "BUTTON_VIEW_MODEL_SIZE_XSMALL",
+                "state": "BUTTON_VIEW_MODEL_STATE_ACTIVE"
+               }
+              },
+              "nextButton": {
+               "buttonViewModel": {
+                "iconName": "CHEVRON_RIGHT",
+                "accessibilityText": "Next",
+                "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                "type": "BUTTON_VIEW_MODEL_TYPE_TONAL",
+                "buttonSize": "BUTTON_VIEW_MODEL_SIZE_XSMALL",
+                "state": "BUTTON_VIEW_MODEL_STATE_ACTIVE"
+               }
+              },
+              "teaserType": "WATCH_UI_TEASER_TYPE_KIDS_PROMO"
+             }
+            }
+           ],
+           "carouselItems": [
+            {
+             "carouselItemViewModel": {
+              "carouselItem": {
+               "ctaCarouselItemViewModel": {
+                "textCarousel": {
+                 "textCarouselItemViewModel": {
+                  "image": {
+                   "sources": [
+                    {
+                     "url": "https://www.gstatic.com/images/branding/product/1x/youtube_kids_48dp.png",
+                     "width": 48,
+                     "height": 48
+                    },
+                    {
+                     "url": "https://www.gstatic.com/images/branding/product/2x/youtube_kids_96dp.png",
+                     "width": 192,
+                     "height": 192
+                    }
+                   ]
+                  },
+                  "text": {
+                   "content": "An app made just for kids"
+                  },
+                  "onTap": {
+                   "innertubeCommand": {
+                    "urlEndpoint": {
+                     "url": "https://ytkids.app.goo.gl/nou5",
+                     "target": "TARGET_NEW_WINDOW"
+                    }
+                   }
+                  },
+                  "button": {
+                   "buttonViewModel": {
+                    "title": "Open site",
+                    "onTap": {
+                     "innertubeCommand": {
+                      "urlEndpoint": {
+                       "url": "https://ytkids.app.goo.gl/nou5",
+                       "target": "TARGET_NEW_WINDOW"
+                      }
+                     }
+                    },
+                    "accessibilityText": "Open site",
+                    "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                    "isFullWidth": false,
+                    "type": "BUTTON_VIEW_MODEL_TYPE_TONAL",
+                    "buttonSize": "BUTTON_VIEW_MODEL_SIZE_XSMALL",
+                    "state": "BUTTON_VIEW_MODEL_STATE_UNKNOWN",
+                    "accessibilityId": "id.ui.app_promo_teaser",
+                    "shouldLogGestures": true
+                   }
+                  }
+                 }
+                }
+               }
+              },
+              "teaserType": "WATCH_UI_TEASER_TYPE_KIDS_PROMO"
+             }
+            }
+           ],
+           "teasersOrderEntityKey": "EgtYcVpzb2VzYTU1dyD8AygB"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "messageRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "Comments are turned off. "
+             },
+             {
+              "text": "Learn more",
+              "navigationEndpoint": {
+               "urlEndpoint": {
+                "url": "https://support.google.com/youtube/answer/9706180?hl=en"
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "sectionIdentifier": "comment-item-section"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

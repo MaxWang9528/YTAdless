@@ -102,7 +102,7 @@ YTadless/
     ├── package.json       P0   node --test; jsdom is the only devDependency
     ├── test/harness.mjs   P0   simulated page: loads manifest scripts, fake bridge, fake fetch/XHR
     ├── test/<script>.test.mjs  owned by the script's owner
-    ├── fixtures/          player/ feed/ html/ dom/ bridge/  (local/ is gitignored: signed-in captures)
+    ├── fixtures/          player/ feed/ html/ dom/ bridge/ next/  (local/ is gitignored: signed-in captures)
     └── tools/             capture.mjs, report.mjs (A)
 ```
 
@@ -717,11 +717,11 @@ render as that mini player, and C only produces `PlayerPresentation.miniPlayer` 
 | mode | player | browse |
 |---|---|---|
 | hidden | off-screen; the WKWebView stays in the hierarchy | full screen |
-| expanded | under a slim native header (chevron, grabber, PiP); watch view with the video at the top of the page, scrolling away with it (`layout: page`) | behind |
+| expanded | under a slim native header (PiP on the left, grabber, then download, Debug, sleep timer, queue; no chevron since 2026-12-12); watch view with the video at the top of the page, scrolling away with it (`layout: page`) | behind |
 | mini player (`docked`, `mini(*)`) | the full-width 16:9 player scaled to half the screen's short side (so the page doesn't reflow), floating bottom-right above the site's bottom nav with rounded corners and a shadow; close, play/pause and a progress line on the video; `layout: video` | full screen |
 
 Expanded in landscape becomes a full-screen video (`layout: video`); the landscape orientations
-come from Config/Info.plist. Gestures: drag the header or the video down (or tap the chevron) to minimize; tap
+come from Config/Info.plist. Gestures: drag the header or the video down to minimize; tap
 the mini player or drag it up to expand; drag it down or fling it sideways to `close()`.
 
 In expanded mode, YouTube's own controls are used; PiP is in the native header.
@@ -865,6 +865,153 @@ ignores `HTMLMediaElement.volume`, and Web Audio risks breaking background audio
 - Results are cached per video. Failures, no transcript from either source and an
   unavailable model are not cached.
 - The Debug log shows one "AI: …" summary per video (source `SponsorAI`).
+
+### 6.6 Play queue (Module D, added 2026-12-07)
+
+- **Adding.** Long-press a video link in any webview. WebNavigationDelegate puts "Play next" and
+  "Add to queue" above WebKit's own link menu. The queue sheet's + adds the copied link
+  (PastedLink). With no video loaded, adding a video just opens it.
+- **UI.** The expanded header has a list button next to the moon, with the count when the queue
+  isn't empty. It opens an "Up next" sheet where you tap to play now, swipe to remove, use Edit to
+  reorder, or Clear. Titles come from YouTube's oEmbed (anonymous, ephemeral session).
+- **Logic.** The rules are the pure `PlaybackQueue` (YTCore/Playback, tested). There is one
+  entry per id, and the loaded video is never queued. Each `ended` advances once (keyed by the
+  ended video's id, so mweb's autoplay is covered), and a replay re-arms it.
+- **Advancing.** `QueueController` (Media/, owned by MediaCoordinator) opens the next video with
+  a full load (D15) as soon as `ended` arrives, which replaces mweb's autoplay. It holds a
+  background task until the new video plays (25 s max).
+- **Sleep timer.** The sleep timer wins: nothing advances while it is armed for end of video, or
+  during its 60 s autoplay guard (`SleepTimer.holdsNextVideo`).
+- **Persistence.** The queue is kept in UserDefaults `ytadless.queue`.
+- **Unverified on device.** It isn't known yet whether mweb lets the link callout through, and
+  whether a fresh load autoplays while the screen is locked.
+- **Not done.** Lock-screen "next" still clicks YouTube's own next button (media-session.js);
+  routing it to the queue would need a new bridge message.
+
+### 6.7 Watch history (Debug › History; Module D data, Module B view; added 2026-12-09)
+
+- **What it is.** A browser-style list of every video played in the app, grouped by day (Today,
+  Yesterday, then dates), newest first, each with the time it started.
+- **Logic.** The rules are the pure `WatchHistory` (YTCore/Playback, tested). A visit starts on
+  `playing`/`buffering`. Pauses, resumes and repeated messages are the same visit. Another video
+  (a new request, or mweb's autoplay) or a later re-open is a new visit. `videoMeta` fills in the
+  title, channel, length and thumbnail, whether it arrives before or after playback starts. At
+  most 2,000 visits are kept.
+- **Recording.** `WatchHistoryRecorder` (Media/, owned by MediaCoordinator) feeds the model from
+  player `playback`/`videoMeta` and `session.request` changes. It saves to Application
+  Support/watch-history.json.
+- **The tab.** `HistoryView` (Debug/) offers search, tap to play, swipe to delete, a long-press
+  menu (Play next, Add to queue, Copy link, Delete), and Clear History, which asks first. It only
+  touches the app's list, never the account's YouTube history.
+- **Scope.** Only videos played in this app appear. YouTube's own history isn't read.
+
+### 6.8 Downloads (Debug › Downloads; Module D data, Module B view; added 2026-12-12)
+
+- **Entry points.** "Download" in the long-press menu on a video link (WebNavigationDelegate) and
+  the download button in the expanded player's header (PlayerChrome).
+- **Approach (2026-12-12, after a 403 on device).** It follows yt-dlp 2026.12.06 when no JS
+  runtime is available: `/youtubei/v1/player` as the **VISIONOS** client returns plain googlevideo
+  URLs, with no signatureCipher, no `n` challenge and no PO token. Verified from WSL on m.youtube.com
+  with an anonymous visitorData: the full 720p video and audio of 0e3GPea1Tyg downloaded, and
+  its 1080p stream served ranges at the start, past 6 MiB, the middle and the end. On
+  www.youtube.com without visitorData the request got "confirm you're not a bot", so visitorData
+  is always sent. IOS and ANDROID_VR got 403 after
+  6 MiB (PO token enforced), and MWEB gave a 403 on device.
+- **Logic.** The pure part is `VideoDownload` (YTCore/Download). It is tested against
+  `js/fixtures/player/2026-12-12-player_visionos-0e3GPea1Tyg.json`, a trimmed and scrubbed
+  capture. It holds the client table (copied from yt-dlp's `INNERTUBE_CLIENTS['visionos']`),
+  `visitorData(fromPage:)`, `playerRequest`, `choose` (H.264 MP4 video ≤ 1080p plus the best AAC
+  audio of the default track, never DRC or dubbed copies; progressive MP4 as a fallback),
+  `fileName`, and `chunks` (10 MiB, like yt-dlp).
+- **Fetching (background since 2026-12-15).** `DownloadController` (Media/, owned by MediaCoordinator):
+  - Planning is quick and runs right after the tap, under a UIKit background task. It reads an
+    anonymous visitorData from m.youtube.com, cached for 6 h; a LOGIN_REQUIRED answer refreshes it once.
+    Then it POSTs `/player`.
+  - The plan becomes a `DownloadJob` (YTCore/Download, with tests), saved in the item. **Every** 10 MiB
+    range of both streams goes to one background `URLSession` (`BackgroundTransfers`,
+    `com.example.YTadless.downloads`) at once, so iOS keeps downloading while the app is suspended or
+    gone. A task is tagged `v1|<id>|<kind>|<itag>|<index>|<start>|<end>`. Finished ranges are moved
+    into Application Support/downloads-parts/<id>/ inside the delegate callback.
+  - The signed-in route's ad hold is the tasks' `earliestBeginDate`.
+  - Errors: network errors, 5xx and short replies retry the range. A 403/404/410 re-plans, keeping
+    the parts when the itags and sizes match.
+  - In-app fallback (device, 2026-12-15: googlevideo answered 403 to every background range, through
+    fresh `/player` answers). The first 403 of a background range fetches that same range from the
+    app (`ForegroundTransfers`). If it arrives, the video's other ranges download in the app's own
+    process too (4 at a time; in the background only as long as iOS allows, then resumed on return).
+    If it's refused as well, the links are bad and it re-plans. Every re-plan takes a new visitor.
+    Per process: a relaunch tries the background session first.
+  - When the last range lands, the parts are joined per stream and muxed with AVFoundation
+    passthrough into `Documents/downloads/<title> [<id>].mp4`.
+  - `AppDelegate` (`@UIApplicationDelegateAdaptor`, user-approved edit of YTadlessApp.swift, 2026-12-15)
+    keeps iOS's background-events handler and calls it once that work is done.
+  - On launch, `reconcile` matches the session's live tasks to the saved jobs: it re-queues lost
+    ranges and assembles complete jobs.
+  - Force-quitting from the app switcher cancels the transfers (an iOS rule). The next launch
+    re-queues them.
+
+  The anonymous requests send no cookies. The index lives in Application Support/downloads.json.
+- **Age-restricted videos (added 2026-12-12, user decision: use the signed-in account).** When
+  the anonymous answer is age-gated (yt-dlp `_is_agegated`), or still a bot check after fresh
+  visitors, and Settings › Downloads › "Use my account for age-restricted downloads" is on (the
+  default), `SignedInDownloader` (Media/) takes yt-dlp's signed-in route (`tv_downgraded`):
+  - It reads the youtube.com cookies of the one login (D2) for this request only, sends them only
+    to www.youtube.com, and logs only how many there are.
+  - It GETs the www watch page for ytcfg (STS, player id, VISITOR_DATA, LOGGED_IN, session ids).
+  - It fetches `player_ias_tcl` for that player id.
+  - It POSTs a TVHTML5 `/player` with Cookie and SAPISIDHASH headers (SHA-1 from CryptoKit).
+  - The TV formats carry an `n` challenge and often a signatureCipher. yt-dlp's EJS solver
+    (`YTAssets/scripts/ejs`, Unlicense, vendored from yt-dlp-ejs 0.9.0, not in the manifest) solves
+    them in a JSContext on a 16 MiB-stack thread. Its preprocessed player is cached in Caches/ejs:
+    about 3 s per new player under Node `--jitless`, 50 ms from the cache.
+  - googlevideo refuses the URLs (403) until the pre-roll ad time has passed (yt-dlp
+    `_get_available_at_timestamp`), so the item shows "YouTube holds the links for N s" and waits.
+
+  The pure parts are in `YTCore/Download/SignedInDownload.swift`, with tests: ytcfg parsing, the
+  authorization string, the request, age-gate detection, cipher parsing, challenge collection and
+  URL rewriting, the wait, and the solver's input and output. Verified from WSL without an account:
+  the TV flow end to end for 0e3GPea1Tyg (plain URLs) and dQw4w9WgXcQ (ciphered), with every
+  range answered 206 after the wait. The account part can only be checked on the phone. An
+  account YouTube hasn't age-verified still gets the age gate; the error says so.
+- **When it breaks.** Compare `VideoDownload.Client.visionOS` with yt-dlp's current
+  `_base.py`/`_DEFAULT_JSLESS_CLIENTS` first, and `Client.tvDowngraded` with
+  `_DEFAULT_AUTHED_CLIENTS`. A solver failure ("challenge solver: …") means a new player script
+  broke yt-dlp-ejs too: take both `scripts/ejs` files and their hashes from the next yt-dlp
+  release (see `scripts/ejs/README.md`). Made-for-kids videos fail with VISIONOS. yt-dlp falls
+  back to `ios_producer` for those, and that fallback isn't built here.
+- **Details (added 2026-12-15, user request).** Right after planning, `WatchDetailsFetcher` (Media/)
+  saves the watch page's text around the video into Application Support/downloads-meta/<id>/
+  (`details.json` plus `img/`):
+  - Data: title, counts, the channel, the description with its links and timestamps, and the top 30
+    comments with the first 5 replies of each. Also the thumbnail and avatars.
+  - Requests: anonymous WEB `/youtubei/v1/next`, two comment pages, then one replies continuation per
+    thread.
+  - Contract: `WatchDetails` (YTCore/Download/OfflineVideo.swift; sample in
+    `TestVectors/watch-details/`). `WatchDetailsParser` is tested against `js/fixtures/next/`.
+  - It is best effort and never fails the video. Downloads without details are filled in once per
+    launch while the app is active.
+  - When it breaks: re-capture `/next` responses and compare their paths with the parser's (data
+    sits in `frameworkUpdates…commentEntityPayload`, joined on `commentKey`).
+- **Offline player (added 2026-12-15).** A download opens in the **real player webview**:
+  `WebViewStore.openDownloaded` loads `ytadless-offline://m.youtube.com/watch?v=ID`.
+  - `OfflineSchemeHandler` (Web/) serves the page (`YTAssets/scripts/offline/`), the details, the
+    images and the MP4, with Range support from YTCore `ByteRange`, capped at 4 MiB per answer. It is
+    registered on the player configuration only.
+  - Router allows that URL in the player role only.
+  - The page copies mweb's player skeleton, so layout.js modes, player-bridge, background play, PiP
+    and the queue work unchanged.
+  - It assigns `ytInitialPlayerResponse`, so hooks.js emits `playerResponse` for videoMeta and the
+    lock screen.
+  - It renders the details as text only. When they weren't saved, it gets a stub with
+    `savedAt: ""` and shows a note.
+  - **Indicator:** a "Downloaded" badge above the title, plus a "Downloaded" capsule in place of the
+    header's download button.
+  - `session.request` stays the canonical m.youtube.com request, so history and SponsorBlock see a
+    normal id.
+- **The tab.** `DownloadsView` (Debug/) shows progress or the failure reason:
+  - Tap a saved video to play it in the player; the Debug panel closes. Tap a failed one to retry.
+  - Swipe to delete. The long-press menu has Play, Share, Retry, Cancel and Delete.
+  - Files › YTadless › downloads shows the same files.
 
 ## 7. Testing strategy (details and commands in CLAUDE.md)
 

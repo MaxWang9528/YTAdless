@@ -45,8 +45,14 @@ test('topbar.js › browse top bar › Paste and Debug sit just before Search', 
   const page = await topbarPage(t);
   assert.deepEqual(rowOrder(page, '.mobile-topbar-header-content'),
     ['logo', 'ytadless-topbar-buttons', 'ytm-wrapper', 'topbar-menu-button-avatar-button']);
-  const labels = [...page.document.querySelectorAll('.ytadless-topbar-buttons > button')].map((b) => b.textContent);
-  assert.deepEqual(labels, ['Paste', '\u{1F41E}']);
+  const buttons = [...page.document.querySelectorAll('.ytadless-topbar-buttons > button')];
+  assert.deepEqual(buttons.map((b) => b.getAttribute('aria-label')), ['Paste a YouTube link', 'Debug and Settings']);
+  assert.equal(buttons[0].textContent, 'Paste');
+  // The ladybug is an outline SVG icon (like the player header's SF Symbol), not the 🐞 emoji.
+  const icon = buttons[1].querySelector('svg');
+  assert.ok(icon, 'Debug button has an SVG icon');
+  assert.equal(icon.getAttribute('stroke'), 'currentColor');
+  assert.equal(buttons[1].textContent, '');
   assertClean(page, 'browse top bar');
 });
 
