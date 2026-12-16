@@ -5,6 +5,9 @@
 	<!-- Merged by xtool over its defaults. See CLAUDE.md "Info.plist". -->
 	<key>CFBundleDisplayName</key>
 	<string>YTadless</string>
+	<!-- Shown in Debug › Info as "version (build)". CFBundleVersion is xtool's default (1). -->
+	<key>CFBundleShortVersionString</key>
+	<string>1.1.0</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
