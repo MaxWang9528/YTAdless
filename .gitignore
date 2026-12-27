@@ -19,8 +19,9 @@ node_modules/
 # Fixtures captured while signed in contain account data: never commit them.
 /js/fixtures/local/
 
-# Signing material (ad hoc distribution): never commit
+# Signing material (ad hoc distribution, App Store Connect API keys): never commit
 *.p12
+*.p8
 *.mobileprovision
 /dist/
 
