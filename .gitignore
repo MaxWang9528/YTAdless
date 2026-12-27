@@ -11,6 +11,9 @@ DerivedData/
 # xtool build output
 /xtool
 
+# Xcode build output (archive, IPA). The project itself is tracked on wei/app, so don't ignore all of /xcode.
+/xcode/build/
+
 # Core package build output
 /Core/.build
 
