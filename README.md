@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Config/AppIcon.png" alt="YTadless app icon" width="160">
+</p>
+
 # YTadless
 
 Replicates the YouTube mobile app UI (kinda), but ad-free.
