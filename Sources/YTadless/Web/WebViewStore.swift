@@ -105,6 +105,9 @@ final class WebViewStore: PlayerControlling {
             view.navigationDelegate = delegate
             view.uiDelegate = delegate
         }
+        for tab in BrowseTab.allCases {
+            BrowseRefreshControl.install(on: browse[tab]!, fallbackURL: tab.url, log: log)
+        }
         updateScrollsToTop()
         hubSubscription = hub.subscribe { [weak self] event in
             self?.handle(event)
@@ -351,6 +354,24 @@ final class WebViewStore: PlayerControlling {
     /// Reloads every browse tab that has loaded a page.
     func reloadBrowseTabs() {
         for tab in tabs.loaded { browseWebView(for: tab).reload() }
+    }
+
+    /// Settings › Sign out: deletes every cookie and all website data (YouTube's and Google's), so
+    /// an account Google refuses (suspended, for example) can't come back at the next sign-in.
+    /// Downloads, settings and history are not website data and stay.
+    func signOutAndClearWebsiteData() async {
+        close()
+        // Leave the signed-in pages first: a live page could write its cookies back.
+        for tab in tabs.loaded {
+            let view = browseWebView(for: tab)
+            view.stopLoading()
+            view.load(URLRequest(url: Self.blankURL))
+        }
+        await WKWebsiteDataStore.default().removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(),
+                                                      modifiedSince: .distantPast)
+        debugLog.native(.info, "WebViewStore", "signed out: cookies and website data deleted")
+        // Root pages, not reload(): the old page may be the account's error page.
+        for tab in tabs.loaded { browseWebView(for: tab).load(URLRequest(url: tab.url)) }
     }
 
     private struct PlayerStateResult: Decodable {

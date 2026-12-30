@@ -11,6 +11,8 @@ struct SettingsView: View {
 
     @Bindable private var settings = AppSettings.shared
     @State private var confirmsReset = false
+    @State private var confirmsSignOut = false
+    @State private var signingOut = false
     /// Set when a content-rule toggle changed: the open pages keep what they already loaded.
     @State private var rulesChangedSinceReload = false
 
@@ -145,6 +147,26 @@ struct SettingsView: View {
                 Text("Pages")
             } footer: {
                 Text("Open Debug with the ladybug in the top bar or in the player's header.")
+            }
+
+            Section {
+                Button("Sign out and clear website data", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
+                    confirmsSignOut = true
+                }
+                .disabled(signingOut)
+                .confirmationDialog("Sign out of YouTube and Google in YTadless?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
+                    Button("Sign out", role: .destructive) {
+                        signingOut = true
+                        Task {
+                            await store.signOutAndClearWebsiteData()
+                            signingOut = false
+                        }
+                    }
+                }
+            } header: {
+                Text("Account")
+            } footer: {
+                Text("Deletes the cookies and site data of this app's pages and closes the player. Use it to switch accounts, or when sign-in is stuck on an account Google has suspended. Downloads, history and these settings stay.")
             }
 
             Section {
