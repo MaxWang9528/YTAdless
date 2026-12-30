@@ -683,6 +683,17 @@ title.
   (`BrowseTab.tab(forPath:)` and router.js `tabOfPath`).
 - **Tests.** `BrowseTabTests` (Swift), `js/test/tab-switch.test.mjs`.
 
+**Pull to refresh** (user request 2026-12-18). Each browse webview's scroll view has a
+`UIRefreshControl` (`Web/BrowseRefreshControl.swift`). Pulling down at the top of the page reloads
+the page the tab shows, as the YouTube app does for its feed, and the spinner stops when
+`isLoading` turns false (or after 10 s). The player has none, because pulling down there minimizes
+the video. Device-only; no unit tests.
+
+**Sign out** (2026-12-26, after a suspended account got stuck at sign-in). Debug › Settings ›
+Account calls `WebViewStore.signOutAndClearWebsiteData()`: close the player, blank the browse tabs,
+delete all of `WKWebsiteDataStore.default()`, then load each loaded tab's root page. Downloads,
+history and settings live outside the data store and stay. Device-only; no unit tests.
+
 Other B work:
 
 - **User agent.** `applicationNameForUserAgent` set to the Safari token
